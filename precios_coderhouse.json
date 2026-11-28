@@ -3358,6 +3358,24 @@
         "currency": "ARS",
         "discount_pct": 35
       },
+      "UY": {
+        "list": 18810,
+        "final": 9405,
+        "currency": "UYU",
+        "discount_pct": 50
+      },
+      "CL": {
+        "list": 627000,
+        "final": 250800,
+        "currency": "CLP",
+        "discount_pct": 60
+      },
+      "CO": {
+        "list": 1448700,
+        "final": 579480,
+        "currency": "COP",
+        "discount_pct": 60
+      },
       "ES": {
         "list": 770,
         "final": 385,
@@ -3375,6 +3393,18 @@
         "final": 418,
         "currency": "PEN",
         "discount_pct": 60
+      },
+      "US": {
+        "list": 608,
+        "final": 304,
+        "currency": "USD",
+        "discount_pct": 50
+      },
+      "VE": {
+        "list": 608,
+        "final": 304,
+        "currency": "USD",
+        "discount_pct": 50
       }
     },
     "promo": "BLACK CODER 💥"
