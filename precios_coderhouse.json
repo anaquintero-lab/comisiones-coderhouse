@@ -6,9 +6,9 @@
     "precios": {
       "AR": {
         "list": 225500,
-        "final": 146575,
+        "final": 180400,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18700,
@@ -59,7 +59,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ai-automation",
@@ -68,9 +68,9 @@
     "precios": {
       "AR": {
         "list": 245000,
-        "final": 159250,
+        "final": 196000,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20240,
@@ -121,7 +121,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ai-automation-avanzado",
@@ -130,9 +130,9 @@
     "precios": {
       "AR": {
         "list": 207700,
-        "final": 135005,
+        "final": 166160,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 17160,
@@ -183,7 +183,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ai-engineering",
@@ -192,9 +192,9 @@
     "precios": {
       "AR": {
         "list": 240100,
-        "final": 156065,
+        "final": 192080,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 19840,
@@ -245,7 +245,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "administracion-de-empresas",
@@ -254,9 +254,9 @@
     "precios": {
       "AR": {
         "list": 98700,
-        "final": 64155,
+        "final": 78960,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 6160,
@@ -307,7 +307,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "business-analytics",
@@ -316,9 +316,9 @@
     "precios": {
       "AR": {
         "list": 229200,
-        "final": 148980,
+        "final": 183360,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -369,7 +369,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "canva",
@@ -378,9 +378,9 @@
     "precios": {
       "AR": {
         "list": 103200,
-        "final": 67080,
+        "final": 82560,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 11660,
@@ -431,7 +431,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ciber-seguridad",
@@ -440,9 +440,9 @@
     "precios": {
       "AR": {
         "list": 242600,
-        "final": 157690,
+        "final": 194080,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -493,7 +493,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "cloudcomputing-aws",
@@ -502,9 +502,9 @@
     "precios": {
       "AR": {
         "list": 277700,
-        "final": 180505,
+        "final": 222160,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20460,
@@ -555,7 +555,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "community-manager",
@@ -564,9 +564,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -617,7 +617,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "contabilidad",
@@ -626,9 +626,9 @@
     "precios": {
       "AR": {
         "list": 98700,
-        "final": 64155,
+        "final": 78960,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 6160,
@@ -679,7 +679,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "contenido-para-redesociales",
@@ -688,9 +688,9 @@
     "precios": {
       "AR": {
         "list": 175800,
-        "final": 114270,
+        "final": 140640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -741,7 +741,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "copywriting",
@@ -750,9 +750,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -803,7 +803,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "creacion-de-contenido-con-ai",
@@ -812,9 +812,9 @@
     "precios": {
       "AR": {
         "list": 245000,
-        "final": 159250,
+        "final": 196000,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20240,
@@ -865,7 +865,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "customer-experience",
@@ -874,9 +874,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -927,7 +927,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "data-analytics",
@@ -936,9 +936,9 @@
     "precios": {
       "AR": {
         "list": 291100,
-        "final": 189215,
+        "final": 232880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20460,
@@ -989,7 +989,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "data-engineering",
@@ -998,9 +998,9 @@
     "precios": {
       "AR": {
         "list": 242600,
-        "final": 157690,
+        "final": 194080,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 19840,
@@ -1051,7 +1051,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "data-science-fundamentos-para-la-ciencia-de-datos",
@@ -1060,9 +1060,9 @@
     "precios": {
       "AR": {
         "list": 361400,
-        "final": 234910,
+        "final": 289120,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 31900,
@@ -1113,7 +1113,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "data-science-machine-learning-para-la-ciencia-de-datos",
@@ -1122,9 +1122,9 @@
     "precios": {
       "AR": {
         "list": 431900,
-        "final": 280735,
+        "final": 345520,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 38120,
@@ -1175,7 +1175,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "data-science-nlp-deep-learning-aplicado-a-ciencia-de-datos",
@@ -1184,9 +1184,9 @@
     "precios": {
       "AR": {
         "list": 191600,
-        "final": 124540,
+        "final": 153280,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -1237,7 +1237,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "desarrollo-web-online",
@@ -1246,9 +1246,9 @@
     "precios": {
       "AR": {
         "list": 229200,
-        "final": 148980,
+        "final": 183360,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -1299,7 +1299,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "desarrollo-aplicaciones",
@@ -1308,9 +1308,9 @@
     "precios": {
       "AR": {
         "list": 293500,
-        "final": 190775,
+        "final": 234800,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 22550,
@@ -1361,7 +1361,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "devops-cloud",
@@ -1370,9 +1370,9 @@
     "precios": {
       "AR": {
         "list": 264600,
-        "final": 171990,
+        "final": 211680,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 21640,
@@ -1423,7 +1423,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ux-ui-online",
@@ -1432,9 +1432,9 @@
     "precios": {
       "AR": {
         "list": 274900,
-        "final": 178685,
+        "final": 219920,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20460,
@@ -1485,7 +1485,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ux-ui-avanzado-online",
@@ -1494,9 +1494,9 @@
     "precios": {
       "AR": {
         "list": 261800,
-        "final": 170170,
+        "final": 209440,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20460,
@@ -1547,7 +1547,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ecommerce-online",
@@ -1556,9 +1556,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -1609,7 +1609,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "fotografia-rrss",
@@ -1618,9 +1618,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -1671,7 +1671,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "excel",
@@ -1680,9 +1680,9 @@
     "precios": {
       "AR": {
         "list": 169800,
-        "final": 110370,
+        "final": 135840,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -1733,7 +1733,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "excel-avanzado",
@@ -1742,9 +1742,9 @@
     "precios": {
       "AR": {
         "list": 116900,
-        "final": 75985,
+        "final": 93520,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 10000,
@@ -1795,7 +1795,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "finanzas-personales",
@@ -1804,9 +1804,9 @@
     "precios": {
       "AR": {
         "list": 98700,
-        "final": 64155,
+        "final": 78960,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 6160,
@@ -1857,7 +1857,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "forward-deployed-engineer",
@@ -1866,9 +1866,9 @@
     "precios": {
       "AR": {
         "list": 255000,
-        "final": 165750,
+        "final": 204000,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 21080,
@@ -1919,7 +1919,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "fundamentos-diseno-grafico",
@@ -1928,9 +1928,9 @@
     "precios": {
       "AR": {
         "list": 216100,
-        "final": 140465,
+        "final": 172880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -1981,7 +1981,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "fundamentos-del-marketing-digital",
@@ -1990,9 +1990,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2043,7 +2043,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "google-ads-v2",
@@ -2052,9 +2052,9 @@
     "precios": {
       "AR": {
         "list": 122500,
-        "final": 79625,
+        "final": 98000,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 11660,
@@ -2105,7 +2105,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "growth-marketing",
@@ -2114,9 +2114,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2167,7 +2167,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "introduccion-inteligencia-artificial",
@@ -2176,9 +2176,9 @@
     "precios": {
       "AR": {
         "list": 114000,
-        "final": 74100,
+        "final": 91200,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 11660,
@@ -2229,7 +2229,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "javascript",
@@ -2238,9 +2238,9 @@
     "precios": {
       "AR": {
         "list": 264400,
-        "final": 171860,
+        "final": 211520,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 20460,
@@ -2291,7 +2291,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "liderazgo-gestion-equipos",
@@ -2300,9 +2300,9 @@
     "precios": {
       "AR": {
         "list": 114500,
-        "final": 74425,
+        "final": 91600,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 11660,
@@ -2353,7 +2353,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "oratoria",
@@ -2362,9 +2362,9 @@
     "precios": {
       "AR": {
         "list": 76100,
-        "final": 49465,
+        "final": 60880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 6160,
@@ -2415,7 +2415,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "marketing-digital-ch-online",
@@ -2424,9 +2424,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2477,7 +2477,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "photoshop-e-illustrator-online",
@@ -2486,9 +2486,9 @@
     "precios": {
       "AR": {
         "list": 216100,
-        "final": 140465,
+        "final": 172880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2539,7 +2539,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "power-bi",
@@ -2548,9 +2548,9 @@
     "precios": {
       "AR": {
         "list": 169800,
-        "final": 110370,
+        "final": 135840,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -2601,7 +2601,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "product-manager-online",
@@ -2610,9 +2610,9 @@
     "precios": {
       "AR": {
         "list": 218300,
-        "final": 141895,
+        "final": 174640,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2663,7 +2663,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "programacion-backend-desarrollo-avanzado-de-backend",
@@ -2672,9 +2672,9 @@
     "precios": {
       "AR": {
         "list": 221900,
-        "final": 144235,
+        "final": 177520,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 19580,
@@ -2725,7 +2725,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "programacion-backend-diseno-y-arquitectura-backend",
@@ -2734,9 +2734,9 @@
     "precios": {
       "AR": {
         "list": 289800,
-        "final": 188370,
+        "final": 231840,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 17600,
@@ -2787,7 +2787,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "programacion-backend-testing-y-escalabilidad-backend",
@@ -2796,9 +2796,9 @@
     "precios": {
       "AR": {
         "list": 280100,
-        "final": 182065,
+        "final": 224080,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 21560,
@@ -2849,7 +2849,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "prototipado",
@@ -2858,9 +2858,9 @@
     "precios": {
       "AR": {
         "list": 286900,
-        "final": 186485,
+        "final": 229520,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -2911,7 +2911,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "python",
@@ -2920,9 +2920,9 @@
     "precios": {
       "AR": {
         "list": 352800,
-        "final": 229320,
+        "final": 282240,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 25740,
@@ -2973,7 +2973,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "qa-automation",
@@ -2982,9 +2982,9 @@
     "precios": {
       "AR": {
         "list": 251000,
-        "final": 163150,
+        "final": 200800,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -3035,7 +3035,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "reactjs",
@@ -3044,9 +3044,9 @@
     "precios": {
       "AR": {
         "list": 238900,
-        "final": 155285,
+        "final": 191120,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -3097,7 +3097,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "seo-online",
@@ -3106,9 +3106,9 @@
     "precios": {
       "AR": {
         "list": 165700,
-        "final": 107705,
+        "final": 132560,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -3159,7 +3159,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "sql",
@@ -3168,9 +3168,9 @@
     "precios": {
       "AR": {
         "list": 320200,
-        "final": 208130,
+        "final": 256160,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 22550,
@@ -3221,7 +3221,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "scrum-metodologias-agiles",
@@ -3230,9 +3230,9 @@
     "precios": {
       "AR": {
         "list": 161300,
-        "final": 104845,
+        "final": 129040,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -3283,7 +3283,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "tableau",
@@ -3292,9 +3292,9 @@
     "precios": {
       "AR": {
         "list": 184300,
-        "final": 119795,
+        "final": 147440,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 14630,
@@ -3345,7 +3345,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "testing-qa-manual",
@@ -3354,9 +3354,9 @@
     "precios": {
       "AR": {
         "list": 251000,
-        "final": 163150,
+        "final": 200800,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -3407,7 +3407,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "tecnicas-de-negociacion",
@@ -3416,9 +3416,9 @@
     "precios": {
       "AR": {
         "list": 98700,
-        "final": 64155,
+        "final": 78960,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 6160,
@@ -3469,7 +3469,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ux-research",
@@ -3478,9 +3478,9 @@
     "precios": {
       "AR": {
         "list": 216100,
-        "final": 140465,
+        "final": 172880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -3531,7 +3531,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "ux-writing",
@@ -3540,9 +3540,9 @@
     "precios": {
       "AR": {
         "list": 216100,
-        "final": 140465,
+        "final": 172880,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 18810,
@@ -3593,7 +3593,7 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   },
   {
     "id": "productos-ai",
@@ -3602,9 +3602,9 @@
     "precios": {
       "AR": {
         "list": 207700,
-        "final": 135005,
+        "final": 166160,
         "currency": "ARS",
-        "discount_pct": 35
+        "discount_pct": 20
       },
       "UY": {
         "list": 17160,
@@ -3655,6 +3655,6 @@
         "discount_pct": 50
       }
     },
-    "promo": "BLACK CODER 💥"
+    "promo": "CODER SALE 💸"
   }
 ]
