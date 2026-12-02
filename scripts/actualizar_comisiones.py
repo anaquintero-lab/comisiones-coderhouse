@@ -280,6 +280,56 @@ def to_arg_dt(iso_str):
     return dt.astimezone(TZ)
 
 
+def extraer_sold_out(c):
+    """Determina si la comisión está marcada Sold Out / Agotado en el Back
+    Office, LEYENDO el flag/estado real que ya viene en el payload crudo de
+    la cohorte (`c`, tal cual lo devuelve GET /student/enrollment/m2m/admin/
+    cohorts) — NUNCA calculándolo por cupo vs. inscriptos: una comisión
+    puede estar marcada Sold Out con 1-2 inscriptos sobre 150 (a pedido
+    explícito). Esto encaja con que el Back Office expone endpoints propios
+    para marcar/desmarcar este estado (POST y DELETE .../cohorts/{id}/
+    sold-out — ver managing-cohorts), lo que confirma que es un flag
+    separado del cupo, no derivado de currentStudents/maxStudents.
+
+    NOTA (nov/2026, a pedido explícito — vigésima vuelta de ajuste): en
+    este repo no hay ningún payload crudo cacheado de esa API para
+    confirmar el nombre EXACTO de ese campo — el único JSON cacheado
+    (comisiones_coderhouse.json) ya es el dataset final mapeado por esta
+    misma función, sin los campos originales de la API. Por eso se
+    revisan, en orden, todas las variantes de nombre más probables (la
+    primera que EXISTA en el payload gana, sea cual sea su valor, incluido
+    False/0) en vez de asumir una sola. Candidatos, de más a menos
+    probable:
+      - isSoldOut / soldOut (booleano camelCase — el estilo que ya usa
+        esta misma API en el resto de los campos de cohorte:
+        commissionNumber, maxStudents, currentStudents, weekDays)
+      - sold_out / is_sold_out (booleano snake_case, por si acaso)
+      - inscriptionsEnabled / inscriptions_enabled (booleano INVERTIDO:
+        False ahí significa Sold Out)
+      - soldOutStatus / saleStatus (string "SOLD_OUT"/"AGOTADO"/"Sold Out")
+      - status (por si el Back Office llegara a reusar el mismo campo de
+        estado de la comisión para marcar Sold Out, en vez de uno aparte)
+    En la próxima corrida contra la API real, el campo que de verdad exista
+    queda confirmado solo (ver el primer `if campo in c` que matchee); si
+    ninguno de estos nombres existiera, la función devuelve False sin
+    romper nada — nunca se inventa un Sold Out que la API no confirmó.
+    """
+    for campo in ("isSoldOut", "soldOut", "sold_out", "is_sold_out"):
+        if campo in c:
+            return bool(c.get(campo))
+    for campo in ("inscriptionsEnabled", "inscriptions_enabled"):
+        if campo in c:
+            return c.get(campo) is False
+    for campo in ("soldOutStatus", "saleStatus"):
+        valor = str(c.get(campo) or "").strip().upper()
+        if valor in ("SOLD_OUT", "AGOTADO", "SOLD OUT"):
+            return True
+    estado_texto = str(c.get("status") or "").strip().upper()
+    if estado_texto in ("SOLD_OUT", "AGOTADO"):
+        return True
+    return False
+
+
 def build_rows(cohorts, product_map, professors_map, zoom_ends_map):
     """Arma UNA fila por cada comisión que trajo la API, sin excepción.
 
@@ -299,6 +349,10 @@ def build_rows(cohorts, product_map, professors_map, zoom_ends_map):
     Que una comisión no tenga profesores ACTIVOS asignados (o directamente
     ninguno) nunca la excluye: `professors_map.get(cohort_id, [])` cae a
     una lista vacía y la fila se arma igual, con "profesores": "".
+
+    `sold_out` (nov/2026, a pedido explícito — vigésima vuelta de ajuste):
+    ver extraer_sold_out — se lee directo del payload crudo de la cohorte,
+    nunca se calcula por cupo_max/inscriptos.
     """
     rows = []
     for c in cohorts:
@@ -345,6 +399,10 @@ def build_rows(cohorts, product_map, professors_map, zoom_ends_map):
             "pais": c.get("country", ""),
             "inscriptos": c.get("currentStudents", 0),
             "cupo_max": c.get("maxStudents", 0),
+            # sold_out: SIEMPRE el flag/estado real que ya viene en el
+            # payload de la cohorte (ver extraer_sold_out) — jamás cupo vs.
+            # inscriptos (a pedido explícito, vigésima vuelta de ajuste).
+            "sold_out": extraer_sold_out(c),
             "profesores": ", ".join(professors_map.get(cohort_id, [])),
         })
 
