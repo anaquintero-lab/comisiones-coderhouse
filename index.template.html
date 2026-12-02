@@ -118,6 +118,13 @@
   <section class="card table-card">
     <div class="table-wrap">
       <table class="comisiones-table">
+        <!-- CORREGIDO (nov/2026, a pedido explícito — vigésima primera
+             vuelta de ajuste): se sacó la columna Cupo por completo (casi
+             siempre es 150, no aporta) y, con ella, el colgroup/table-layout
+             fixed que se había agregado en la vuelta anterior para achicar
+             la tabla — con 11 columnas en vez de 12, la tipografía y los
+             paddings ORIGINALES (ver CSS de .comisiones-table) ya entran
+             solos sin scroll horizontal y sin cortar el botón Copiar. -->
         <thead>
           <tr>
             <th>Curso</th>
@@ -129,7 +136,7 @@
             <th>Profesores</th>
             <th>Estado</th>
             <th>Insc.</th>
-            <th>Cupo</th>
+            <th>Sold Out</th>
             <th class="col-actions">Copiar</th>
           </tr>
         </thead>
@@ -1138,6 +1145,13 @@
     color: var(--ch-ink-muted);
   }
 
+  /* "Sold out" (nov/2026, a pedido explícito) — mismo tono pastel
+     coral/rosado que "Certificado" (badge-cert), pero clase propia: son
+     conceptos distintos (uno es de certificación, el otro de cupo) y no
+     deben quedar acoplados si el día de mañana cambia el color de uno de
+     los dos. */
+  #dash-root .badge-soldout { background: #FFF0F5; color: #7A1F3D; border: 1px solid #F8C4D4; }
+
   #dash-root .badge {
     display: inline-block;
     padding: .2rem .55rem;
@@ -1364,9 +1378,18 @@
 <script>
 (function () {
   const DATA = Array.isArray(window.__COMISIONES_DATA__) ? window.__COMISIONES_DATA__ : [];
-  const COLS = ['curso', 'comision', 'dia', 'horario', 'fecha_inicio', 'fecha_fin', 'profesores', 'estado', 'inscriptos', 'cupo_max'];
+  // CORREGIDO (nov/2026, a pedido explícito — se sacó la columna Cupo):
+  // 'sold_out' se agrega al final de COLS (va entre Insc. y Copiar en la
+  // tabla real porque la columna de acciones/Copiar NO es parte de este
+  // array — se agrega aparte, siempre al final, ver buildRows más abajo).
+  const COLS = ['curso', 'comision', 'dia', 'horario', 'fecha_inicio', 'fecha_fin', 'profesores', 'estado', 'inscriptos', 'sold_out'];
   const TOTAL_COLS = COLS.length + 1; // + columna de acciones (no es un dato del dataset)
   const ESTADO_LABELS = { NOT_STARTED: 'No iniciada', IN_PROGRESS: 'En curso', CANCELLED: 'Cancelada', COMPLETED: 'Finalizada' };
+  // Valor sintético para la opción "Sold out" del desplegable de Estado —
+  // nunca choca con un status real del Back Office (NOT_STARTED/IN_PROGRESS/
+  // CANCELLED/COMPLETED), así que recomputeFilteredRows puede distinguir sin
+  // ambigüedad "filtrar por este status" de "filtrar por sold_out === true".
+  const ESTADO_SOLD_OUT_VALOR = '__SOLD_OUT__';
   const DIA_ORDER = ['Lunes', 'Miércoles', 'Martes', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   const MESES_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
@@ -1470,6 +1493,18 @@
           span.className = cls;
           span.textContent = (v === null || v === undefined || v === '') ? '—' : String(v);
           td.appendChild(span);
+        } else if (c === 'sold_out') {
+          // NUEVO (nov/2026, a pedido explícito): "Sold Out" se LEE directo
+          // del flag que ya viene armado en r.sold_out (ver Python,
+          // extraer_sold_out) — nunca se recalcula acá por cupo/inscriptos.
+          if (v === true) {
+            const span = document.createElement('span');
+            span.className = 'badge badge-soldout';
+            span.textContent = 'Sold out';
+            td.appendChild(span);
+          } else {
+            td.textContent = '—';
+          }
         } else {
           td.textContent = (v === null || v === undefined || v === '') ? '—' : String(v);
         }
@@ -1732,7 +1767,15 @@
     poblarHoras(rows);
 
     const estados = [...new Set(rows.map((r) => r.estado).filter(Boolean))];
-    estadoEl.replaceChildren(new Option('Todos los estados', ''), ...estados.map((e) => new Option(ESTADO_LABELS[e] || e, e)));
+    // NUEVO (nov/2026, a pedido explícito): "Sold out" se agrega SIEMPRE
+    // como última opción del desplegable (no es un status real del Back
+    // Office — ver ESTADO_SOLD_OUT_VALOR más arriba y recomputeFilteredRows
+    // más abajo, que es donde realmente filtra por r.sold_out).
+    estadoEl.replaceChildren(
+      new Option('Todos los estados', ''),
+      ...estados.map((e) => new Option(ESTADO_LABELS[e] || e, e)),
+      new Option('Sold out', ESTADO_SOLD_OUT_VALOR),
+    );
   }
 
   // El desplegable de Hora depende del país elegido (cada país ve sus
@@ -1782,7 +1825,10 @@
         (!mes || r.mes === mes) &&
         (!dia || diasRow.includes(dia)) &&
         (!hora || getHorarioEnZona(r, paisCod).inicio === hora) &&
-        (!estado || r.estado === estado) &&
+        // NUEVO (nov/2026, a pedido explícito): ESTADO_SOLD_OUT_VALOR es un
+        // valor sintético (no un status real) — cuando está seleccionado,
+        // se filtra por el flag r.sold_out en vez de comparar r.estado.
+        (!estado || (estado === ESTADO_SOLD_OUT_VALOR ? r.sold_out === true : r.estado === estado)) &&
         (!ocultarCanceladasPorDefecto || r.estado !== 'CANCELLED')
       );
     });
