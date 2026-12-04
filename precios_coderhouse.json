@@ -3358,10 +3358,22 @@
         "currency": "ARS",
         "discount_pct": 20
       },
+      "CL": {
+        "list": 627000,
+        "final": 250800,
+        "currency": "CLP",
+        "discount_pct": 60
+      },
       "CO": {
         "list": 1448700,
         "final": 579480,
         "currency": "COP",
+        "discount_pct": 60
+      },
+      "PE": {
+        "list": 1045,
+        "final": 418,
+        "currency": "PEN",
         "discount_pct": 60
       }
     },
