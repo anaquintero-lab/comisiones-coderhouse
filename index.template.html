@@ -110,6 +110,16 @@
         <option value="desc">Descendente</option>
       </select>
       <button class="filter-input f-copy-consecutive" type="button">Copiar consecutivas</button>
+      <!-- NUEVO (dic/2026, a pedido explícito): desplegable de Cupo,
+           independiente del de Estado — filtra por el flag real r.sold_out
+           (ver recomputeFilteredRows) sin tocar el ancho de ningún filtro
+           existente, ya que .filters es flex-wrap y cada .filter-input toma
+           su propio ancho de contenido. -->
+      <select class="filter-input f-cupo" aria-label="Cupo">
+        <option value="">Todos los cupos</option>
+        <option value="CON_CUPO">Con cupo</option>
+        <option value="SOLD_OUT">Sold out</option>
+      </select>
       <button class="btn-reset f-reset" type="button">Limpiar filtros</button>
     </div>
     <p class="count-line" id="count"></p>
@@ -1385,11 +1395,10 @@
   const COLS = ['curso', 'comision', 'dia', 'horario', 'fecha_inicio', 'fecha_fin', 'profesores', 'estado', 'inscriptos', 'sold_out'];
   const TOTAL_COLS = COLS.length + 1; // + columna de acciones (no es un dato del dataset)
   const ESTADO_LABELS = { NOT_STARTED: 'No iniciada', IN_PROGRESS: 'En curso', CANCELLED: 'Cancelada', COMPLETED: 'Finalizada' };
-  // Valor sintético para la opción "Sold out" del desplegable de Estado —
-  // nunca choca con un status real del Back Office (NOT_STARTED/IN_PROGRESS/
-  // CANCELLED/COMPLETED), así que recomputeFilteredRows puede distinguir sin
-  // ambigüedad "filtrar por este status" de "filtrar por sold_out === true".
-  const ESTADO_SOLD_OUT_VALOR = '__SOLD_OUT__';
+  // Valores del desplegable de Cupo (f-cupo) — filtro independiente del de
+  // Estado, filtra por el flag real r.sold_out (ver recomputeFilteredRows).
+  const CUPO_CON_CUPO_VALOR = 'CON_CUPO';
+  const CUPO_SOLD_OUT_VALOR = 'SOLD_OUT';
   const DIA_ORDER = ['Lunes', 'Miércoles', 'Martes', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   const MESES_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
@@ -1445,6 +1454,7 @@
   const horaEl = document.querySelector('.f-hora');
   const thHorario = document.getElementById('th-horario');
   const estadoEl = document.querySelector('.f-estado');
+  const cupoEl = document.querySelector('.f-cupo');
   const sortFieldEl = document.querySelector('.f-sort-field');
   const sortDirEl = document.querySelector('.f-sort-dir');
   const resetBtn = document.querySelector('.f-reset');
@@ -1767,14 +1777,14 @@
     poblarHoras(rows);
 
     const estados = [...new Set(rows.map((r) => r.estado).filter(Boolean))];
-    // NUEVO (nov/2026, a pedido explícito): "Sold out" se agrega SIEMPRE
-    // como última opción del desplegable (no es un status real del Back
-    // Office — ver ESTADO_SOLD_OUT_VALOR más arriba y recomputeFilteredRows
-    // más abajo, que es donde realmente filtra por r.sold_out).
+    // CORREGIDO (dic/2026, a pedido explícito): "Sold out" se sacó de este
+    // desplegable — ahora vive en su propio filtro de Cupo (f-cupo, ver
+    // HTML y recomputeFilteredRows), para que una comisión agotada no
+    // desaparezca al elegir "No iniciada" o "En curso" acá: el de Estado
+    // vuelve a reflejar únicamente el status real del Back Office.
     estadoEl.replaceChildren(
       new Option('Todos los estados', ''),
       ...estados.map((e) => new Option(ESTADO_LABELS[e] || e, e)),
-      new Option('Sold out', ESTADO_SOLD_OUT_VALOR),
     );
   }
 
@@ -1801,6 +1811,7 @@
     const dia = diaEl.value;
     const hora = horaEl.value;
     const estado = estadoEl.value;
+    const cupo = cupoEl.value;
     const paisCod = paisEl.value;
 
     // REINTRODUCIDO (nov/2026, a pedido explícito — alcance acotado, NO es
@@ -1825,10 +1836,15 @@
         (!mes || r.mes === mes) &&
         (!dia || diasRow.includes(dia)) &&
         (!hora || getHorarioEnZona(r, paisCod).inicio === hora) &&
-        // NUEVO (nov/2026, a pedido explícito): ESTADO_SOLD_OUT_VALOR es un
-        // valor sintético (no un status real) — cuando está seleccionado,
-        // se filtra por el flag r.sold_out en vez de comparar r.estado.
-        (!estado || (estado === ESTADO_SOLD_OUT_VALOR ? r.sold_out === true : r.estado === estado)) &&
+        // CORREGIDO (dic/2026, a pedido explícito): Estado vuelve a comparar
+        // únicamente contra el status real (NOT_STARTED/IN_PROGRESS/
+        // CANCELLED/COMPLETED) — el flag de Sold Out ya NO vive acá.
+        (!estado || r.estado === estado) &&
+        // NUEVO (dic/2026, a pedido explícito): filtro de Cupo, independiente
+        // del de Estado — se combinan con AND, así que una comisión Sold Out
+        // con estado "No iniciada"/"En curso" no desaparece al elegir esos
+        // estados: solo se oculta si además el filtro de Cupo la excluye.
+        (!cupo || (cupo === CUPO_SOLD_OUT_VALOR ? r.sold_out === true : cupo === CUPO_CON_CUPO_VALOR ? r.sold_out !== true : true)) &&
         (!ocultarCanceladasPorDefecto || r.estado !== 'CANCELLED')
       );
     });
@@ -1906,7 +1922,7 @@
 
   copyConsecutiveBtn.addEventListener('click', copyConsecutive);
 
-  [searchEl, cursoEl, mesEl, diaEl, horaEl, estadoEl].forEach((el) => {
+  [searchEl, cursoEl, mesEl, diaEl, horaEl, estadoEl, cupoEl].forEach((el) => {
     el.addEventListener('input', applyFiltersAndRender);
     el.addEventListener('change', applyFiltersAndRender);
   });
@@ -1961,6 +1977,7 @@
     mesEl.value = '';
     diaEl.value = '';
     estadoEl.value = '';
+    cupoEl.value = '';
     sortFieldEl.value = 'fecha_inicio';
     sortDirEl.value = 'asc';
     ordenDesdeHoyActivo = true;
