@@ -4346,59 +4346,68 @@
 <script>
 (function () {
   // --- Calculadora de saldo a favor ---
-  // Lee en vivo la hoja "Calculadora" (gid=0) del Google Sheets de
-  // Macarena/Estefania ("2026 - Calculadora Saldo a Favor Proporcional
-  // carreras"), que tiene grillas de 4 columnas (Nombre Carrera | Precio |
-  // Porcentaje | Queda a favor) una al lado de la otra. Se lee vía el
-  // endpoint gviz (JSONP, con un <script> inyectado) porque un fetch()
-  // normal cross-origin queda bloqueado por CORS aunque el usuario esté
-  // logueado con su cuenta de Google de Coderhouse (la hoja es
-  // "cualquiera en el dominio con el link"). Si la carga en vivo falla
-  // (sin conexión, cambió el link, dejó de compartirse, etc.) se usa un
-  // snapshot local con los datos tal cual estaban la última vez que se
-  // armó esta pestaña — se avisa claramente cuál de las dos fuentes se
-  // está usando.
+  // CORREGIDO (dic/2026, a pedido explícito — nueva fuente de datos): la
+  // hoja vieja de Macarena/Estefania (grillas de 4 columnas Nombre Carrera
+  // | Precio | Porcentaje | Queda a favor) quedó desactualizada y se
+  // reemplazó por la pestaña "Porcentajes" de un Sheet nuevo con 24
+  // carreras, en formato largo: 3 columnas (Carrera | Curso | Porcentaje),
+  // una fila por curso. Se sigue leyendo en vivo vía el endpoint gviz
+  // (JSONP, con un <script> inyectado) porque un fetch() normal
+  // cross-origin queda bloqueado por CORS aunque el usuario esté logueado
+  // con su cuenta de Google de Coderhouse (la hoja es "cualquiera en el
+  // dominio con el link"). Si la carga en vivo falla (sin conexión, cambió
+  // el link, dejó de compartirse, etc.) se usa un snapshot local con los
+  // datos tal cual estaban la última vez que se armó esta pestaña.
   //
-  // IMPORTANTE sobre el Porcentaje: NO se usa la columna "Porcentaje" de
-  // la hoja (viene redondeada a 2 decimales, ej. "54,10%") — el
-  // porcentaje aplicado se recalcula siempre como precio del curso /
-  // precio total de la carrera, con precisión completa, para que el
-  // cálculo del saldo a favor sea exacto (verificado contra un ejemplo
-  // real: Carrera de IA Automation, curso "AI automation" sola,
-  // 204.000 / 377.000 = 54,1114...%, no 54,10%).
+  // IMPORTANTE sobre el Porcentaje: NO se usa el texto formateado de la
+  // celda (cell.f), que en Sheets viene redondeado a la cantidad de
+  // decimales que tenga aplicado el formato de celda (ej. "54,10%") — se
+  // usa siempre el valor crudo (cell.v) sin redondear, tal como pide el
+  // equipo (ver saldoCeldaPorcentaje más abajo), para que el saldo a favor
+  // calculado sea exacto y el "Valor para Dash redondeado" no varíe por
+  // error de redondeo en el porcentaje de origen.
 
-  const SALDO_SHEET_ID = '1acpCMv-aG2a7L8OUlhavs5KT4i0hbJoyG-Xb7eXuJ8s';
-  const SALDO_SHEET_GID = '0';
+  const SALDO_SHEET_ID = '1YulMhy6vHFNaVnb_2-UG9jglbewtQD0gKZ__A790uy4';
+  const SALDO_SHEET_GID = '217753478';
   const SALDO_TIMEOUT_MS = 7000;
 
-  // Snapshot local (fallback) — mismos datos que la hoja "Calculadora" al
-  // momento de armar esta pestaña (ver nota arriba). Si la hoja agrega o
-  // cambia carreras, esto queda desactualizado hasta la próxima carga en
-  // vivo exitosa — no hace falta tocar este archivo a mano por eso.
+  // Snapshot local (fallback) — mismas 24 carreras y porcentajes exactos
+  // de la pestaña "Porcentajes" al momento de armar esta pestaña (ver nota
+  // arriba). Conviven a propósito versiones viejas y nuevas de una misma
+  // carrera (Data Scientist, Desarrollo Full Stack, Desarrollo Backend,
+  // Product Design) para no romper el cálculo de estudiantes antiguos
+  // inscriptos en la versión vieja. El campo "precio" de cada curso guarda
+  // directamente el porcentaje (no hay precio en pesos en esta fuente) —
+  // el resto del cálculo (saldoRenderCursos/saldoRecalcular) ya hace la
+  // cuenta como una proporción sobre el total de la carrera, así que
+  // funciona igual de bien usando porcentajes como pesos. Si la hoja
+  // agrega o cambia carreras, esto queda desactualizado hasta la próxima
+  // carga en vivo exitosa — no hace falta tocar este archivo a mano por eso.
   var SALDO_FALLBACK_RAW = [
-    { nombre: 'Carrera de Desarrollo Full Stack', cursos: [{ nombre: 'React Js', precio: 77900.0 }, { nombre: 'Javascript', precio: 89900.0 }, { nombre: 'Desarrollo Web', precio: 77900.0 }, { nombre: 'Programación Backend', precio: 218200.0 }] },
-    { nombre: 'Carrera de Desarrollo Frontend React', cursos: [{ nombre: 'React Js', precio: 77900.0 }, { nombre: 'Javascript', precio: 89900.0 }, { nombre: 'Desarrollo Web', precio: 77900.0 }] },
-    { nombre: 'Carrera de Marketing digital', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 77900.0 }, { nombre: 'MKT: Publicidad en Redes Avanzado', precio: 77900.0 }, { nombre: 'Growth Marketing', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo Backend', cursos: [{ nombre: 'Javascript', precio: 89900.0 }, { nombre: 'SQL', precio: 95200.0 }, { nombre: 'Programación Backend', precio: 218200.0 }] },
-    { nombre: 'Carrera de Diseño Ux Research', cursos: [{ nombre: 'Diseño UX/UI', precio: 89900.0 }, { nombre: 'Diseño UX/UI Avanzado', precio: 89900.0 }, { nombre: 'Ux Research', precio: 77900.0 }] },
-    { nombre: 'Carrera de Producto', cursos: [{ nombre: 'Product Manager', precio: 77900.0 }, { nombre: 'E-commerce', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo Full Stack', cursos: [{ nombre: 'React Js', precio: 259933.0 }, { nombre: 'Javascript', precio: 300067.0 }, { nombre: 'Desarrollo Web', precio: 259933.0 }, { nombre: 'Programación Backend I: Desarrollo Avanzado de Backend', precio: 268333.0 }, { nombre: 'Programación Backend II: Diseño y Arquitectura Backend', precio: 229833.0 }, { nombre: 'Programación Backend III: Testing y Escalabilidad Backend', precio: 229833.0 }] },
-    { nombre: 'Carrera de AI marketing', cursos: [{ nombre: 'AI automation', precio: 204000.0 }, { nombre: 'SEO para AI', precio: 138000.0 }, { nombre: 'Creación de contenido con AI', precio: 204000.0 }] },
-    { nombre: 'Carrera Data Scientist (2 cursos)', cursos: [{ nombre: 'Data Science', precio: 210000.0 }, { nombre: 'Data Analytics', precio: 89900.0 }] },
-    { nombre: 'Carrera de Product Marketing', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 77900.0 }, { nombre: 'Product Manager', precio: 77900.0 }, { nombre: 'Customer Experience (CX)', precio: 77900.0 }, { nombre: 'Inbound Marketing', precio: 59800.0 }] },
-    { nombre: 'Carrera de Product Web', cursos: [{ nombre: 'Product Manager', precio: 77900.0 }, { nombre: 'Diseño UX/UI', precio: 89900.0 }, { nombre: 'Desarrollo Web', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo Frontend Angular', cursos: [{ nombre: 'Desarrollo Web', precio: 77900.0 }, { nombre: 'Javascript', precio: 89900.0 }, { nombre: 'Angular', precio: 77900.0 }] },
-    { nombre: 'Carrera de Product Design (4 cursos)', cursos: [{ nombre: 'Diseño Ux/Ui', precio: 89900.0 }, { nombre: 'Prototipado (Figma y Adobe XD)', precio: 77900.0 }, { nombre: 'UI', precio: 77900.0 }, { nombre: 'Product Manager', precio: 77900.0 }] },
-    { nombre: 'Carrera de Diseño UX/UI', cursos: [{ nombre: 'Diseño UX/UI', precio: 89900.0 }, { nombre: 'Diseño UX/UI Avanzado', precio: 89900.0 }, { nombre: 'UX Writing', precio: 77900.0 }, { nombre: 'UX Research', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo Backend', cursos: [{ nombre: 'Javascript', precio: 300067.0 }, { nombre: 'SQL', precio: 317800.0 }, { nombre: 'Programación Backend I: Desarrollo Avanzado de Backend', precio: 268333.0 }, { nombre: 'Programación Backend II: Diseño y Arquitectura Backend', precio: 229833.0 }, { nombre: 'Programación Backend III: Testing y Escalabilidad Backend', precio: 229833.0 }] },
-    { nombre: 'Carrera de Product Design (3 cursos)', cursos: [{ nombre: 'Diseño Ux/Ui', precio: 89900.0 }, { nombre: 'Prototipado (Figma y Adobe XD)', precio: 77900.0 }, { nombre: 'Product Manager', precio: 77900.0 }] },
-    { nombre: 'Carrera Data Analytics', cursos: [{ nombre: 'Procesamiento de Datos en Excel', precio: 59800.0 }, { nombre: 'Tableau', precio: 59800.0 }, { nombre: 'Data Analytics', precio: 89900.0 }] },
-    { nombre: 'Carrera de Diseño UX Writing', cursos: [{ nombre: 'Diseño UX/UI', precio: 89900.0 }, { nombre: 'Diseño UX/UI Avanzado', precio: 89900.0 }, { nombre: 'UX Writing', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo UX/UI', cursos: [{ nombre: 'Diseño UX/UI', precio: 89900.0 }, { nombre: 'Diseño UX/UI Avanzado', precio: 89900.0 }, { nombre: 'Photoshop e Illustrator', precio: 77900.0 }, { nombre: 'Desarrollo Web', precio: 77900.0 }] },
-    { nombre: 'Carrera de Desarrollo de Aplicaciones', cursos: [{ nombre: 'Desarrollo Web', precio: 77900.0 }, { nombre: 'Javascript', precio: 89900.0 }, { nombre: 'React Js', precio: 77900.0 }, { nombre: 'Desarrollo de Aplicaciones', precio: 95200.0 }] },
-    { nombre: 'Carrera de Marketing en Redes', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 77900.0 }, { nombre: 'Fotografía para RRSS', precio: 77900.0 }, { nombre: 'Copywriting', precio: 77900.0 }] },
-    { nombre: 'Carrera de Data Scientist (nueva, 4 cursos)', cursos: [{ nombre: 'Data Analytics', precio: 89900.0 }, { nombre: 'Data Science I: Fundamentos para la Ciencia de Datos', precio: 128800.0 }, { nombre: 'Data Science II: Machine Learning para la Ciencia de Datos', precio: 151800.0 }, { nombre: 'Data Science III: NLP & Deep Learning aplicado a Ciencia de Datos', precio: 59800.0 }] },
-    { nombre: 'Carrera de IA Automation', cursos: [{ nombre: 'AI automation', precio: 204000.0 }, { nombre: 'AI Automation Avanzado', precio: 173000.0 }] },
+    { nombre: 'Desarrollo Full Stack (4 cursos)', cursos: [{ nombre: 'React Js', precio: 16.79 }, { nombre: 'Javascript', precio: 19.38 }, { nombre: 'Desarrollo Web', precio: 16.79 }, { nombre: 'Programación Backend', precio: 47.04 }] },
+    { nombre: 'Data Scientist (2 cursos)', cursos: [{ nombre: 'Data Science', precio: 70.02 }, { nombre: 'Data Analytics', precio: 29.98 }] },
+    { nombre: 'Data Analytics', cursos: [{ nombre: 'Procesamiento de Datos en Excel', precio: 28.54 }, { nombre: 'Tableau', precio: 28.54 }, { nombre: 'Data Analytics', precio: 42.91 }] },
+    { nombre: 'Desarrollo Frontend React', cursos: [{ nombre: 'React Js', precio: 31.71 }, { nombre: 'Javascript', precio: 36.59 }, { nombre: 'Desarrollo Web', precio: 31.71 }] },
+    { nombre: 'Product Marketing', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 26.54 }, { nombre: 'Product Manager', precio: 26.54 }, { nombre: 'Customer Experience (CX)', precio: 26.54 }, { nombre: 'Inbound Marketing', precio: 20.37 }] },
+    { nombre: 'Diseño UX Writing', cursos: [{ nombre: 'Diseño UX/UI', precio: 34.89 }, { nombre: 'Diseño UX/UI Avanzado', precio: 34.89 }, { nombre: 'UX Writing', precio: 30.23 }] },
+    { nombre: 'Marketing digital', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 33.33 }, { nombre: 'MKT: Publicidad en Redes Avanzado', precio: 33.33 }, { nombre: 'Growth Marketing', precio: 33.33 }] },
+    { nombre: 'Product Web', cursos: [{ nombre: 'Product Manager', precio: 31.71 }, { nombre: 'Diseño UX/UI', precio: 36.59 }, { nombre: 'Desarrollo Web', precio: 31.71 }] },
+    { nombre: 'Desarrollo UX/UI', cursos: [{ nombre: 'Diseño UX/UI', precio: 26.79 }, { nombre: 'Diseño UX/UI Avanzado', precio: 26.79 }, { nombre: 'Photoshop e Illustrator', precio: 23.21 }, { nombre: 'Desarrollo Web', precio: 23.21 }] },
+    { nombre: 'Desarrollo Backend', cursos: [{ nombre: 'Javascript', precio: 22.29 }, { nombre: 'SQL', precio: 23.61 }, { nombre: 'Programación Backend', precio: 54.10 }] },
+    { nombre: 'Desarrollo Frontend Angular', cursos: [{ nombre: 'Desarrollo Web', precio: 31.71 }, { nombre: 'Javascript', precio: 36.59 }, { nombre: 'Angular', precio: 31.71 }] },
+    { nombre: 'Desarrollo de Aplicaciones', cursos: [{ nombre: 'Desarrollo Web', precio: 22.85 }, { nombre: 'Javascript', precio: 26.37 }, { nombre: 'React Js', precio: 22.85 }, { nombre: 'Desarrollo de Aplicaciones', precio: 27.93 }] },
+    { nombre: 'Diseño UX Research', cursos: [{ nombre: 'Diseño UX/UI', precio: 34.89 }, { nombre: 'Diseño UX/UI Avanzado', precio: 34.89 }, { nombre: 'UX Research', precio: 30.23 }] },
+    { nombre: 'Product Design (4 cursos)', cursos: [{ nombre: 'Diseño UX/UI', precio: 27.78 }, { nombre: 'Prototipado (Figma y Adobe XD)', precio: 24.07 }, { nombre: 'UI', precio: 24.07 }, { nombre: 'Product Manager', precio: 24.07 }] },
+    { nombre: 'Marketing en Redes', cursos: [{ nombre: 'Community Manager & Publicidad', precio: 33.33 }, { nombre: 'Fotografía para RRSS', precio: 33.33 }, { nombre: 'Copywriting', precio: 33.33 }] },
+    { nombre: 'Producto', cursos: [{ nombre: 'Product Manager', precio: 50.00 }, { nombre: 'E-commerce', precio: 50.00 }] },
+    { nombre: 'Diseño UX/UI', cursos: [{ nombre: 'Diseño UX/UI', precio: 26.79 }, { nombre: 'Diseño UX/UI Avanzado', precio: 26.79 }, { nombre: 'UX Writing', precio: 23.21 }, { nombre: 'UX Research', precio: 23.21 }] },
+    { nombre: 'Data Scientist (nueva - 4 cursos)', cursos: [{ nombre: 'Data Analytics', precio: 20.89 }, { nombre: 'Data Science I: Fundamentos para la Ciencia de Datos', precio: 29.93 }, { nombre: 'Data Science II: Machine Learning para la Ciencia de Datos', precio: 35.28 }, { nombre: 'Data Science III: NLP & Deep Learning aplicado a Ciencia de Datos', precio: 13.90 }] },
+    { nombre: 'Desarrollo Full Stack (nueva - 6 cursos)', cursos: [{ nombre: 'React Js', precio: 16.79 }, { nombre: 'Javascript', precio: 19.39 }, { nombre: 'Desarrollo Web', precio: 16.79 }, { nombre: 'Programación Backend I: Desarrollo Avanzado de Backend', precio: 17.33 }, { nombre: 'Programación Backend II: Diseño y Arquitectura Backend', precio: 14.85 }, { nombre: 'Programación Backend III: Testing y Escalabilidad Backend', precio: 14.85 }] },
+    { nombre: 'Desarrollo Backend (nueva - 5 cursos)', cursos: [{ nombre: 'Javascript', precio: 22.30 }, { nombre: 'SQL', precio: 23.61 }, { nombre: 'Programación Backend I: Desarrollo Avanzado de Backend', precio: 19.94 }, { nombre: 'Programación Backend II: Diseño y Arquitectura Backend', precio: 17.08 }, { nombre: 'Programación Backend III: Testing y Escalabilidad Backend', precio: 17.08 }] },
+    { nombre: 'IA Automation', cursos: [{ nombre: 'AI Automation', precio: 54.11 }, { nombre: 'AI Automation Avanzado', precio: 45.89 }] },
+    { nombre: 'AI Marketing', cursos: [{ nombre: 'AI Automation', precio: 37.36 }, { nombre: 'SEO para AI', precio: 25.27 }, { nombre: 'Creación de contenido con AI', precio: 37.36 }] },
+    { nombre: 'Product Design (nueva - 3 cursos)', cursos: [{ nombre: 'Diseño UX/UI', precio: 36.59 }, { nombre: 'Prototipado (Figma y Adobe XD)', precio: 31.71 }, { nombre: 'Product Manager', precio: 31.71 }] },
+    { nombre: 'Management y Liderazgo', cursos: [{ nombre: 'Administración de empresas', precio: 25.00 }, { nombre: 'Liderazgo y gestión de equipos', precio: 25.00 }, { nombre: 'Oratoria', precio: 25.00 }, { nombre: 'Técnicas de Negociación', precio: 25.00 }] },
   ];
 
   const montoEl = document.getElementById('saldo-monto');
@@ -4429,42 +4438,54 @@
     return Number.isFinite(n) ? n : null;
   }
 
-  // Arma las carreras a partir de una grilla genérica (array de filas,
-  // cada fila un array de strings) buscando, en CUALQUIER columna, el
-  // patrón "nombre de carrera" seguido de una columna "Precio" — así no
-  // hace falta hardcodear en qué columna exacta empieza cada bloque de 4
-  // (si el día de mañana se agrega una cuarta carrera por fila, por
-  // ejemplo, esto lo sigue encontrando solo).
-  function saldoGridExtraerCarreras(grid) {
-    let numCols = 0;
-    grid.forEach((row) => { if (row.length > numCols) numCols = row.length; });
-    const carreras = [];
-    for (let col = 0; col < numCols - 1; col++) {
-      let r = 0;
-      while (r < grid.length) {
-        const row = grid[r] || [];
-        const cellPrecio = (row[col + 1] || '').trim();
-        const cellNombre = (row[col] || '').trim();
-        if (cellPrecio === 'Precio' && cellNombre) {
-          const nombre = cellNombre;
-          const cursos = [];
-          let rr = r + 1;
-          while (rr < grid.length) {
-            const crow = grid[rr] || [];
-            const cname = (crow[col] || '').trim();
-            if (!cname || cname === 'Total') break;
-            const precio = saldoParsePrecio(crow[col + 1]);
-            if (precio != null) cursos.push({ nombre: cname, precio });
-            rr++;
-          }
-          if (cursos.length) carreras.push({ nombre, cursos });
-          r = rr;
-        } else {
-          r++;
-        }
-      }
-    }
-    return carreras;
+  // Texto de una celda cruda del gviz (para Carrera/Curso): el texto
+  // formateado si existe, si no el valor crudo — acá no hay problema de
+  // redondeo porque son nombres, no números.
+  function saldoCeldaTexto(cell) {
+    if (!cell) return '';
+    if (cell.f != null) return String(cell.f);
+    if (cell.v != null) return String(cell.v);
+    return '';
+  }
+
+  // Para el Porcentaje: SIEMPRE el valor numérico CRUDO (cell.v), nunca el
+  // texto formateado (cell.f) — a pedido explícito del equipo (dic/2026):
+  // Sheets redondea el TEXTO formateado de una celda de Porcentaje a la
+  // cantidad de decimales que tenga el formato aplicado (ej. "16,79%"),
+  // pero guarda internamente el valor exacto sin redondear, que es lo que
+  // entrega cell.v. Una celda con formato "Porcentaje" en Sheets guarda esa
+  // fracción de 1 (0.1679 para "16,79%"), de ahí el *100; si en cambio la
+  // celda ya es un número plano (16.79, sin formato de porcentaje), gviz
+  // entrega ese valor tal cual y no hace falta multiplicar — se distingue
+  // por el tamaño del número (ninguna comisión individual pesa 150%+ de su
+  // carrera).
+  function saldoCeldaPorcentaje(cell) {
+    if (!cell || cell.v == null) return null;
+    const v = Number(cell.v);
+    if (!Number.isFinite(v)) return null;
+    return v > 0 && v <= 1.5 ? v * 100 : v;
+  }
+
+  // Arma las carreras a partir de las filas CRUDAS del gviz (formato largo:
+  // Carrera | Curso | Porcentaje, una fila por curso — ver pestaña
+  // "Porcentajes" del Sheet nuevo, dic/2026) agrupando por el nombre exacto
+  // de Carrera, en el orden en que aparecen. Salta cualquier fila sin
+  // Carrera/Curso (encabezado incluido) o cuyo Porcentaje no se pudo leer.
+  function saldoGridExtraerCarrerasPorcentajes(rows) {
+    const porCarrera = new Map();
+    const orden = [];
+    (rows || []).forEach((row) => {
+      const cells = (row && row.c) || [];
+      const carrera = saldoCeldaTexto(cells[0]).trim();
+      const curso = saldoCeldaTexto(cells[1]).trim();
+      if (!carrera || !curso) return;
+      if (carrera.toLowerCase() === 'carrera' && curso.toLowerCase() === 'curso') return; // fila de encabezado
+      const pct = saldoCeldaPorcentaje(cells[2]);
+      if (pct == null) return;
+      if (!porCarrera.has(carrera)) { porCarrera.set(carrera, []); orden.push(carrera); }
+      porCarrera.get(carrera).push({ nombre: curso, precio: pct });
+    });
+    return orden.map((nombre) => ({ nombre, cursos: porCarrera.get(nombre) }));
   }
 
   // Limpia el nombre ("Carrera de X" → "X") y, para carreras que aparecen
@@ -4523,15 +4544,12 @@
         try {
           const table = json && json.table;
           if (!table || !Array.isArray(table.rows)) throw new Error('respuesta sin tabla');
-          const grid = table.rows.map((row) => (
-            (row.c || []).map((cell) => {
-              if (!cell) return '';
-              if (cell.f != null) return String(cell.f);
-              if (cell.v != null) return String(cell.v);
-              return '';
-            })
-          ));
-          resolve(grid);
+          // CORREGIDO (dic/2026, a pedido explícito): se resuelve con las
+          // filas CRUDAS del gviz (sin aplanar a strings) — saldoCeldaTexto
+          // y, sobre todo, saldoCeldaPorcentaje necesitan el cell.v crudo
+          // de cada celda (no el cell.f ya redondeado) para no perder
+          // precisión en el Porcentaje al armar las carreras.
+          resolve(table.rows);
         } catch (e) {
           reject(e);
         }
@@ -4717,9 +4735,9 @@
 
   saldoRecalcular();
 
-  saldoCargarDesdeSheetEnVivo(SALDO_TIMEOUT_MS).then((grid) => {
-    const raw = saldoGridExtraerCarreras(grid);
-    if (!raw.length) throw new Error('la grilla en vivo no tiene carreras reconocibles');
+  saldoCargarDesdeSheetEnVivo(SALDO_TIMEOUT_MS).then((rows) => {
+    const raw = saldoGridExtraerCarrerasPorcentajes(rows);
+    if (!raw.length) throw new Error('la hoja en vivo no tiene carreras reconocibles');
     SALDO_CARRERAS = saldoEtiquetarCarreras(raw);
     // El cartel de estado de la fuente (en vivo / fallback) queda oculto a
     // propósito — pedido del equipo: no mostrar ningún aviso en pantalla,
