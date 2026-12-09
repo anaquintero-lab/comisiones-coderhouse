@@ -230,7 +230,7 @@
           <div class="calc-metric-value" id="calc-val-comision">—</div>
           <button type="button" class="copy-btn calc-copy-btn" id="calc-copy-comision" aria-label="Copiar cambio de comisión"></button>
         </div>
-        <div class="calc-metric-sub">25% sobre el precio de lista del curso actual</div>
+        <div class="calc-metric-sub">25% sobre el precio final del curso actual</div>
       </div>
       <div class="calc-metric-card calc-accent-rosa">
         <div class="calc-metric-title">Cambio de curso <span>(50%)</span></div>
@@ -238,7 +238,7 @@
           <div class="calc-metric-value calc-text-rosa" id="calc-val-destino">—</div>
           <button type="button" class="copy-btn calc-copy-btn" id="calc-copy-curso" aria-label="Copiar cambio de curso"></button>
         </div>
-        <div class="calc-metric-sub">50% sobre el precio de lista del curso actual</div>
+        <div class="calc-metric-sub">50% sobre el precio final del curso actual</div>
       </div>
     </div>
 
@@ -2396,8 +2396,15 @@
       descuentoInfoEl.textContent = precioActual.discount_pct
         ? `${precioActual.discount_pct}% OFF vigente en coderhouse.com`
         : 'Sin descuento vigente.';
-      valComisionEl.textContent = formatMoney(Math.round(precioActual.list * 0.25), precioActual.currency, paisCod);
-      valDestinoEl.textContent = formatMoney(Math.round(precioActual.list * 0.5), precioActual.currency, paisCod);
+      // CORREGIDO (dic/2026, a pedido explícito — actualización de
+      // políticas): Cambio de comisión (25%) y Cambio de curso (50%) se
+      // calculan sobre precioActual.final (precio FINAL, con el descuento
+      // vigente ya aplicado), no sobre precioActual.list (precio de
+      // lista) — mismo cambio en valorParaCopiar() más abajo, para que el
+      // botón Copiar de cada tarjeta copie el mismo valor que se ve en
+      // pantalla.
+      valComisionEl.textContent = formatMoney(Math.round(precioActual.final * 0.25), precioActual.currency, paisCod);
+      valDestinoEl.textContent = formatMoney(Math.round(precioActual.final * 0.5), precioActual.currency, paisCod);
     }
   }
 
@@ -2409,8 +2416,8 @@
     if (!precioActual) return null;
     if (tipo === 'lista') return formatMoneyConCodigo(precioActual.list, precioActual.currency, paisCod);
     if (tipo === 'final') return formatMoneyConCodigo(precioActual.final, precioActual.currency, paisCod);
-    if (tipo === 'comision') return formatMoneyConCodigo(Math.round(precioActual.list * 0.25), precioActual.currency, paisCod);
-    if (tipo === 'curso') return formatMoneyConCodigo(Math.round(precioActual.list * 0.5), precioActual.currency, paisCod);
+    if (tipo === 'comision') return formatMoneyConCodigo(Math.round(precioActual.final * 0.25), precioActual.currency, paisCod);
+    if (tipo === 'curso') return formatMoneyConCodigo(Math.round(precioActual.final * 0.5), precioActual.currency, paisCod);
     return null;
   }
 
