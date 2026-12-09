@@ -2346,6 +2346,19 @@
     return cursoPorId(calcCursoEl.value);
   }
 
+  // Decodifica entidades HTML (&amp; -> &, &lt; -> <, etc.) SOLO para mostrar
+  // el nombre del curso en esta pestaña. El string crudo de c.titulo (usado
+  // para buscar/filtrar) nunca se toca, y c.id (la clave real contra el
+  // objeto de precios) tampoco -- esto es puramente cosmético, al renderizar.
+  // Un <textarea> descartable es la forma estándar de decodificar entidades
+  // en el navegador sin interpretar el texto como HTML real.
+  function decodeHtmlEntities(str) {
+    if (!str) return str;
+    const ta = document.createElement('textarea');
+    ta.innerHTML = str;
+    return ta.value;
+  }
+
   function poblarSelectCursos(selectEl, cursos, filtroTexto) {
     const prevValue = selectEl.value;
     const texto = (filtroTexto || '').toLowerCase();
@@ -2356,7 +2369,7 @@
     // se le precarga uno (ej: 'Administración de Empresas') de entrada.
     selectEl.replaceChildren(
       new Option('-- Seleccionar curso --', ''),
-      ...filtrados.map((c) => new Option(c.titulo, c.id))
+      ...filtrados.map((c) => new Option(decodeHtmlEntities(c.titulo), c.id))
     );
     if (filtrados.some((c) => c.id === prevValue)) {
       selectEl.value = prevValue;
