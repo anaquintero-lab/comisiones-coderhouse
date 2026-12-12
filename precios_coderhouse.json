@@ -3375,6 +3375,30 @@
         "final": 2948,
         "currency": "MXN",
         "discount_pct": 60
+      },
+      "CL": {
+        "list": 627000,
+        "final": 250800,
+        "currency": "CLP",
+        "discount_pct": 60
+      },
+      "ES": {
+        "list": 770,
+        "final": 385,
+        "currency": "EUR",
+        "discount_pct": 50
+      },
+      "US": {
+        "list": 608,
+        "final": 304,
+        "currency": "USD",
+        "discount_pct": 50
+      },
+      "VE": {
+        "list": 608,
+        "final": 304,
+        "currency": "USD",
+        "discount_pct": 50
       }
     },
     "promo": "AGUINALDO 🔥"
