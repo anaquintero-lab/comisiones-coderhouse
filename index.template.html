@@ -230,7 +230,7 @@
           <div class="calc-metric-value" id="calc-val-comision">—</div>
           <button type="button" class="copy-btn calc-copy-btn" id="calc-copy-comision" aria-label="Copiar cambio de comisión"></button>
         </div>
-        <div class="calc-metric-sub">25% sobre el precio final del curso actual</div>
+        <div class="calc-metric-sub" id="calc-comision-sub">25% sobre el precio final del curso actual</div>
       </div>
       <div class="calc-metric-card calc-accent-rosa">
         <div class="calc-metric-title">Cambio de curso <span>(50%)</span></div>
@@ -238,7 +238,7 @@
           <div class="calc-metric-value calc-text-rosa" id="calc-val-destino">—</div>
           <button type="button" class="copy-btn calc-copy-btn" id="calc-copy-curso" aria-label="Copiar cambio de curso"></button>
         </div>
-        <div class="calc-metric-sub">50% sobre el precio final del curso actual</div>
+        <div class="calc-metric-sub" id="calc-destino-sub">50% sobre el precio final del curso actual</div>
       </div>
     </div>
 
@@ -2224,6 +2224,8 @@
   const descuentoInfoEl = document.getElementById('calc-descuento-info');
   const valComisionEl = document.getElementById('calc-val-comision');
   const valDestinoEl = document.getElementById('calc-val-destino');
+  const comisionSubEl = document.getElementById('calc-comision-sub');
+  const destinoSubEl = document.getElementById('calc-destino-sub');
   const copyListaBtn = document.getElementById('calc-copy-lista');
   const copyFinalBtn = document.getElementById('calc-copy-final');
   const copyComisionBtn = document.getElementById('calc-copy-comision');
@@ -2378,10 +2380,31 @@
     }
   }
 
+  // CORREGIDO (dic/2026, a pedido explícito — excepción Argentina): Cambio
+  // de comisión (25%) y Cambio de curso (50%) se calculan sobre el precio
+  // FINAL (con descuento vigente) para todos los países, EXCEPTO Argentina
+  // (ARS), donde se calculan sobre el precio DE LISTA (sin descuento). Esta
+  // función concentra esa regla; se usa tanto en recalcular() como en
+  // valorParaCopiar() para que el botón Copiar de cada tarjeta copie
+  // siempre el mismo valor que se ve en pantalla.
+  function baseCalculoComisionCurso(paisCod, precioActual) {
+    return paisCod === 'AR' ? precioActual.list : precioActual.final;
+  }
+
+  // Actualiza el texto descriptivo debajo de las tarjetas "Cambio de
+  // comisión" y "Cambio de curso" según el país seleccionado, para que
+  // siempre refleje sobre qué precio se está calculando.
+  function actualizarTextosBaseCalculo(paisCod) {
+    const etiqueta = paisCod === 'AR' ? 'precio de lista' : 'precio final';
+    comisionSubEl.textContent = `25% sobre el ${etiqueta} del curso actual`;
+    destinoSubEl.textContent = `50% sobre el ${etiqueta} del curso actual`;
+  }
+
   function recalcular() {
     const paisCod = calcPaisEl.value;
     const texto = calcBuscarEl.value;
     const cursoActual = cursoVisible();
+    actualizarTextosBaseCalculo(paisCod);
 
     if (!cursoActual) {
       [valListaEl, valFinalEl, valComisionEl, valDestinoEl].forEach((el) => { el.textContent = '—'; });
@@ -2409,15 +2432,9 @@
       descuentoInfoEl.textContent = precioActual.discount_pct
         ? `${precioActual.discount_pct}% OFF vigente en coderhouse.com`
         : 'Sin descuento vigente.';
-      // CORREGIDO (dic/2026, a pedido explícito — actualización de
-      // políticas): Cambio de comisión (25%) y Cambio de curso (50%) se
-      // calculan sobre precioActual.final (precio FINAL, con el descuento
-      // vigente ya aplicado), no sobre precioActual.list (precio de
-      // lista) — mismo cambio en valorParaCopiar() más abajo, para que el
-      // botón Copiar de cada tarjeta copie el mismo valor que se ve en
-      // pantalla.
-      valComisionEl.textContent = formatMoney(Math.round(precioActual.final * 0.25), precioActual.currency, paisCod);
-      valDestinoEl.textContent = formatMoney(Math.round(precioActual.final * 0.5), precioActual.currency, paisCod);
+      const baseCalculo = baseCalculoComisionCurso(paisCod, precioActual);
+      valComisionEl.textContent = formatMoney(Math.round(baseCalculo * 0.25), precioActual.currency, paisCod);
+      valDestinoEl.textContent = formatMoney(Math.round(baseCalculo * 0.5), precioActual.currency, paisCod);
     }
   }
 
@@ -2429,8 +2446,9 @@
     if (!precioActual) return null;
     if (tipo === 'lista') return formatMoneyConCodigo(precioActual.list, precioActual.currency, paisCod);
     if (tipo === 'final') return formatMoneyConCodigo(precioActual.final, precioActual.currency, paisCod);
-    if (tipo === 'comision') return formatMoneyConCodigo(Math.round(precioActual.final * 0.25), precioActual.currency, paisCod);
-    if (tipo === 'curso') return formatMoneyConCodigo(Math.round(precioActual.final * 0.5), precioActual.currency, paisCod);
+    const baseCalculo = baseCalculoComisionCurso(paisCod, precioActual);
+    if (tipo === 'comision') return formatMoneyConCodigo(Math.round(baseCalculo * 0.25), precioActual.currency, paisCod);
+    if (tipo === 'curso') return formatMoneyConCodigo(Math.round(baseCalculo * 0.5), precioActual.currency, paisCod);
     return null;
   }
 
