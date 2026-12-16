@@ -3331,6 +3331,12 @@
         "final": 304,
         "currency": "USD",
         "discount_pct": 50
+      },
+      "PE": {
+        "list": 1045,
+        "final": 418,
+        "currency": "PEN",
+        "discount_pct": 60
       }
     },
     "promo": "AGUINALDO 🔥"
