@@ -29,8 +29,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 699,
-        "final": 349,
+        "list": 384,
+        "final": 192,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -47,14 +47,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 611,
-        "final": 306,
+        "list": 367,
+        "final": 184,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 611,
-        "final": 306,
+        "list": 367,
+        "final": 184,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -91,8 +91,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 759,
-        "final": 380,
+        "list": 417,
+        "final": 209,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -109,14 +109,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -153,8 +153,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 638,
-        "final": 319,
+        "list": 351,
+        "final": 176,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -171,14 +171,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 565,
-        "final": 283,
+        "list": 339,
+        "final": 170,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 565,
-        "final": 283,
+        "list": 339,
+        "final": 170,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -215,8 +215,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 741,
-        "final": 371,
+        "list": 408,
+        "final": 204,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -233,14 +233,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 649,
-        "final": 325,
+        "list": 389,
+        "final": 195,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 649,
-        "final": 325,
+        "list": 389,
+        "final": 195,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -277,8 +277,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 341,
-        "final": 171,
+        "list": 188,
+        "final": 94,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -295,14 +295,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -339,8 +339,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -357,14 +357,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -401,8 +401,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 440,
-        "final": 220,
+        "list": 242,
+        "final": 121,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -419,14 +419,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -463,8 +463,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -481,14 +481,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -525,8 +525,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 847,
-        "final": 424,
+        "list": 466,
+        "final": 233,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -543,14 +543,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -587,8 +587,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -605,14 +605,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -649,8 +649,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 319,
-        "final": 160,
+        "list": 175,
+        "final": 88,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -667,14 +667,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -711,8 +711,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 616,
-        "final": 308,
+        "list": 339,
+        "final": 170,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -729,14 +729,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -773,8 +773,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 638,
-        "final": 319,
+        "list": 351,
+        "final": 176,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -791,14 +791,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -835,8 +835,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 759,
-        "final": 380,
+        "list": 417,
+        "final": 209,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -853,14 +853,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -897,8 +897,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -915,14 +915,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -959,8 +959,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -977,14 +977,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1021,8 +1021,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 741,
-        "final": 371,
+        "list": 408,
+        "final": 204,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1039,14 +1039,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 649,
-        "final": 325,
+        "list": 389,
+        "final": 195,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 649,
-        "final": 325,
+        "list": 389,
+        "final": 195,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1083,8 +1083,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 1419,
-        "final": 710,
+        "list": 780,
+        "final": 390,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1101,14 +1101,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 1101,
-        "final": 551,
+        "list": 661,
+        "final": 331,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 1101,
-        "final": 551,
+        "list": 661,
+        "final": 331,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1145,8 +1145,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 1694,
-        "final": 847,
+        "list": 932,
+        "final": 466,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1163,14 +1163,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 1316,
-        "final": 658,
+        "list": 790,
+        "final": 395,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 1316,
-        "final": 658,
+        "list": 790,
+        "final": 395,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1207,8 +1207,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 616,
-        "final": 308,
+        "list": 339,
+        "final": 170,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1225,14 +1225,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1269,8 +1269,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1287,14 +1287,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1331,8 +1331,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 935,
-        "final": 468,
+        "list": 514,
+        "final": 257,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1349,14 +1349,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 736,
-        "final": 368,
+        "list": 442,
+        "final": 221,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 736,
-        "final": 368,
+        "list": 442,
+        "final": 221,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1393,8 +1393,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 808,
-        "final": 404,
+        "list": 444,
+        "final": 222,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1411,14 +1411,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 708,
-        "final": 354,
+        "list": 425,
+        "final": 213,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 708,
-        "final": 354,
+        "list": 425,
+        "final": 213,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1455,8 +1455,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 847,
-        "final": 424,
+        "list": 466,
+        "final": 233,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1473,14 +1473,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1517,8 +1517,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 847,
-        "final": 424,
+        "list": 466,
+        "final": 233,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1535,14 +1535,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1579,8 +1579,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1597,14 +1597,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1641,8 +1641,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 638,
-        "final": 319,
+        "list": 351,
+        "final": 176,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1659,14 +1659,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1703,8 +1703,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 561,
-        "final": 281,
+        "list": 309,
+        "final": 155,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1721,14 +1721,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1765,8 +1765,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 390,
-        "final": 195,
+        "list": 215,
+        "final": 108,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1783,14 +1783,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 338,
-        "final": 169,
+        "list": 203,
+        "final": 102,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 338,
-        "final": 169,
+        "list": 203,
+        "final": 102,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1827,8 +1827,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 319,
-        "final": 160,
+        "list": 175,
+        "final": 88,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1845,14 +1845,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1889,8 +1889,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 790,
-        "final": 395,
+        "list": 435,
+        "final": 218,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1907,14 +1907,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 685,
-        "final": 343,
+        "list": 411,
+        "final": 206,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 685,
-        "final": 343,
+        "list": 411,
+        "final": 206,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -1951,8 +1951,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -1969,14 +1969,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2013,8 +2013,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2031,14 +2031,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 536,
-        "final": 268,
+        "list": 322,
+        "final": 161,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 536,
-        "final": 268,
+        "list": 322,
+        "final": 161,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2075,8 +2075,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 374,
-        "final": 187,
+        "list": 206,
+        "final": 103,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2093,14 +2093,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 307,
-        "final": 154,
+        "list": 184,
+        "final": 92,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 307,
-        "final": 154,
+        "list": 184,
+        "final": 92,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2137,8 +2137,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2155,14 +2155,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2199,8 +2199,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 693,
-        "final": 347,
+        "list": 381,
+        "final": 191,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2217,14 +2217,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2261,8 +2261,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 825,
-        "final": 413,
+        "list": 454,
+        "final": 227,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2279,14 +2279,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 672,
-        "final": 336,
+        "list": 403,
+        "final": 202,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2323,8 +2323,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 440,
-        "final": 220,
+        "list": 242,
+        "final": 121,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2341,14 +2341,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 358,
-        "final": 179,
+        "list": 215,
+        "final": 108,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2385,8 +2385,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 319,
-        "final": 160,
+        "list": 175,
+        "final": 88,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2403,14 +2403,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2447,8 +2447,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2465,14 +2465,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2509,8 +2509,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2527,14 +2527,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2571,8 +2571,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 616,
-        "final": 308,
+        "list": 339,
+        "final": 170,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2589,14 +2589,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2633,8 +2633,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2651,14 +2651,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2695,8 +2695,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 792,
-        "final": 396,
+        "list": 436,
+        "final": 218,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2713,14 +2713,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 629,
-        "final": 315,
+        "list": 377,
+        "final": 189,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 629,
-        "final": 315,
+        "list": 377,
+        "final": 189,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2757,8 +2757,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2775,14 +2775,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 579,
-        "final": 290,
+        "list": 347,
+        "final": 174,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 579,
-        "final": 290,
+        "list": 347,
+        "final": 174,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2819,8 +2819,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 825,
-        "final": 413,
+        "list": 454,
+        "final": 227,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2837,14 +2837,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 658,
-        "final": 329,
+        "list": 395,
+        "final": 198,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2881,8 +2881,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2899,14 +2899,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -2943,8 +2943,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 891,
-        "final": 446,
+        "list": 490,
+        "final": 245,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -2961,14 +2961,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 829,
-        "final": 415,
+        "list": 497,
+        "final": 249,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 829,
-        "final": 415,
+        "list": 497,
+        "final": 249,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3005,8 +3005,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3023,14 +3023,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3067,8 +3067,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 704,
-        "final": 352,
+        "list": 387,
+        "final": 194,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3085,14 +3085,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3129,8 +3129,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 616,
-        "final": 308,
+        "list": 339,
+        "final": 170,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3147,14 +3147,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3191,8 +3191,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 935,
-        "final": 468,
+        "list": 514,
+        "final": 257,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3209,14 +3209,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 736,
-        "final": 368,
+        "list": 442,
+        "final": 221,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 736,
-        "final": 368,
+        "list": 442,
+        "final": 221,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3253,8 +3253,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 616,
-        "final": 308,
+        "list": 339,
+        "final": 170,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3271,14 +3271,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 493,
-        "final": 247,
+        "list": 296,
+        "final": 148,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3315,8 +3315,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3333,14 +3333,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3377,8 +3377,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 319,
-        "final": 160,
+        "list": 175,
+        "final": 88,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3395,14 +3395,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 250,
-        "final": 125,
+        "list": 150,
+        "final": 75,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3439,8 +3439,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3457,14 +3457,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3501,8 +3501,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 770,
-        "final": 385,
+        "list": 424,
+        "final": 212,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3519,14 +3519,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 608,
-        "final": 304,
+        "list": 365,
+        "final": 183,
         "currency": "USD",
         "discount_pct": 50
       }
@@ -3563,8 +3563,8 @@
         "discount_pct": 60
       },
       "ES": {
-        "list": 638,
-        "final": 319,
+        "list": 351,
+        "final": 176,
         "currency": "EUR",
         "discount_pct": 50
       },
@@ -3581,14 +3581,14 @@
         "discount_pct": 60
       },
       "US": {
-        "list": 565,
-        "final": 283,
+        "list": 339,
+        "final": 170,
         "currency": "USD",
         "discount_pct": 50
       },
       "VE": {
-        "list": 565,
-        "final": 283,
+        "list": 339,
+        "final": 170,
         "currency": "USD",
         "discount_pct": 50
       }
