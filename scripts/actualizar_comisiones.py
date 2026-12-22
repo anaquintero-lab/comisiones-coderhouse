@@ -633,7 +633,17 @@ def scrape_catalogo_precios():
     scripts/scraper_precios_web.py, esta función solo trae páginas de
     "cursos/": las de "carreras/" ni se scrapean."""
     paths = [p for p in _precios_descubrir_urls_catalogo() if p.startswith("cursos/")]
+    # CORREGIDO (dic/2026, a pedido explícito — diagnóstico): print siempre
+    # presente (no solo cuando algo falla) con cuántos paths "cursos/" trajo
+    # el sitemap. Si coderhouse.com cambia la estructura de URLs o del
+    # sitemap, esto se ve en el log de la corrida ANTES de llegar al
+    # síntoma final (0 cursos matcheados), en vez de tener que adivinar en
+    # qué paso se cortó.
+    print(f"  sitemap: {len(paths)} páginas 'cursos/' encontradas", file=sys.stderr)
     catalogo = {}
+    sin_titulo = 0
+    sin_precios = 0
+    descartados_carrera = 0
     with ThreadPoolExecutor(max_workers=6) as ex:
         futs = {ex.submit(_precios_scrapear_curso, p): p for p in paths}
         for fut in as_completed(futs):
@@ -643,12 +653,38 @@ def scrape_catalogo_precios():
             except Exception as e:
                 print(f"  aviso: fallo scrapeando {path}: {e}", file=sys.stderr)
                 continue
-            if not titulo or not precios:
+            if not titulo:
+                sin_titulo += 1
+                continue
+            if not precios:
+                sin_precios += 1
                 continue
             if not _precios_es_pagina_de_curso(titulo, path):
+                descartados_carrera += 1
                 continue
             titulo_limpio = titulo.replace("Curso de ", "").replace("Carrera de ", "").strip()
             catalogo[path] = {"titulo": titulo_limpio, "tipo": "curso", "precios": precios}
+
+    # CORREGIDO (dic/2026, a pedido explícito — diagnóstico): desglose
+    # siempre presente de qué pasó con cada página que SÍ se bajó pero no
+    # terminó en el catálogo. Esto separa, sin ambigüedad, los tres motivos
+    # posibles de que una página no aporte precio:
+    #   - sin_titulo: no se pudo extraer <title> (la página no cargó bien,
+    #     o el <title> cambió de formato).
+    #   - sin_precios: se extrajo título pero NINGÚN país devolvió "Tachado"
+    #     Y "Total" — el indicio más fuerte de que coderhouse.com cambió el
+    #     atributo/estructura que marca el precio de lista y el final
+    #     (ver _precios_extraer_par, que busca data-framer-name="Tachado"
+    #     y data-framer-name="Total").
+    #   - descartados_carrera: la página es de una carrera, se descarta a
+    #     propósito (ver _precios_es_pagina_de_curso) — esperable, no es un
+    #     síntoma de nada roto.
+    print(
+        f"  scrape de precios: {len(paths)} páginas intentadas, {len(catalogo)} con precio "
+        f"extraído, {sin_titulo} sin <title>, {sin_precios} con título pero sin 'Tachado'/'Total' "
+        f"en ningún país, {descartados_carrera} descartadas por ser de carrera",
+        file=sys.stderr,
+    )
 
     # Log de cobertura: igual que en scripts/scraper_precios_web.py, un
     # curso con menos países que el total esperado tuvo alguna página de
@@ -670,6 +706,85 @@ def scrape_catalogo_precios():
             print(f"    - {titulo} ({path}): faltan {', '.join(faltantes)}", file=sys.stderr)
 
     return catalogo
+
+
+def _precios_diagnosticar_catalogo_vacio():
+    """CORREGIDO (dic/2026, a pedido explícito): se llama SOLO cuando el
+    scrape de precios terminó en 0 cursos matcheados, para dejar en el log
+    de ESA MISMA corrida pistas concretas de en qué paso se cortó, en vez
+    de tener que adivinar. No se llama en una corrida normal (son requests
+    extra que no hacen falta si todo viene bien). Chequea, en orden, los
+    tres puntos de falla más probables:
+      1. El sitemap: ¿sigue trayendo URLs con "/cursos/" o "/carreras/" en
+         el path, o cambió la estructura de URLs del sitio?
+      2. Una página de curso conocida y estable ("ar/cursos/python"): ¿se
+         puede traer? ¿cuánto trae? ¿tiene pinta de ser HTML con el
+         contenido ya adentro, o de ser un shell vacío que arma todo con
+         JS en el navegador (en cuyo caso este scraper, que solo lee el
+         HTML crudo, nunca va a poder leer el precio sin importar qué
+         selector use)?
+      3. Los atributos que marca _precios_extraer_par(): ¿sigue existiendo
+         "data-framer-name" en el HTML? ¿siguen existiendo las etiquetas
+         "Tachado" y "Total" ahí adentro?
+    """
+    import re
+    print("  --- diagnóstico: por qué el scrape de precios dio 0 resultados ---", file=sys.stderr)
+
+    try:
+        resp = requests.get(PRECIOS_SITEMAP_URL, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        resp.raise_for_status()
+        texto = resp.text
+        locs = re.findall(r"<loc>([^<]+)</loc>", texto)
+        cursos_carreras = [l for l in locs if "/cursos/" in l or "/carreras/" in l]
+        print(f"    sitemap ({PRECIOS_SITEMAP_URL}): {len(locs)} <loc> en total", file=sys.stderr)
+        print(f"    sitemap: {len(cursos_carreras)} con '/cursos/' o '/carreras/' en el path", file=sys.stderr)
+        if locs:
+            print(f"    sitemap: primeras 5 URLs tal cual vienen: {locs[:5]}", file=sys.stderr)
+        if cursos_carreras:
+            print(f"    sitemap: primeras 5 URLs de curso/carrera: {cursos_carreras[:5]}", file=sys.stderr)
+        else:
+            print(
+                "    sitemap: NINGUNA URL con '/cursos/' ni '/carreras/' en el path — la "
+                "estructura de URLs del sitio o del sitemap cambió (revisar "
+                "_precios_descubrir_urls_catalogo)",
+                file=sys.stderr,
+            )
+    except Exception as e:
+        print(f"    sitemap: no se pudo traer/parsear ({e})", file=sys.stderr)
+
+    try:
+        html = _precios_fetch_pagina("cursos/python", "ar", intentos=1)
+        if not html:
+            print(
+                "    página de prueba (ar/cursos/python): no se pudo traer "
+                "(ver el aviso de arriba de _precios_fetch_pagina)",
+                file=sys.stderr,
+            )
+        else:
+            print(f"    página de prueba (ar/cursos/python): {len(html)} caracteres traídos", file=sys.stderr)
+            titulo = _precios_extraer_titulo(html)
+            print(f"    <title> extraído: {titulo!r}", file=sys.stderr)
+            print(f"    contiene la cadena 'data-framer-name': {'data-framer-name' in html}", file=sys.stderr)
+            print(f"    contiene la cadena 'Tachado': {'Tachado' in html}", file=sys.stderr)
+            print(f"    contiene la cadena 'Total': {'Total' in html}", file=sys.stderr)
+            if "data-framer-name" not in html:
+                print(
+                    "    -> el sitio ya no usa 'data-framer-name' en esta página: probablemente "
+                    "coderhouse.com migró de framework/diseño y _precios_extraer_par() quedó "
+                    "buscando un atributo que ya no existe",
+                    file=sys.stderr,
+                )
+            elif "Tachado" not in html or "Total" not in html:
+                print(
+                    "    -> 'data-framer-name' sigue existiendo pero la etiqueta 'Tachado' y/o "
+                    "'Total' cambió de nombre — hay que actualizar el `label` que usa "
+                    "_precios_extraer_par()",
+                    file=sys.stderr,
+                )
+    except Exception as e:
+        print(f"    página de prueba: error inesperado ({e})", file=sys.stderr)
+
+    print("  --- fin del diagnóstico ---", file=sys.stderr)
 
 
 def leer_precios_publicados():
@@ -839,6 +954,13 @@ def main():
                 "público hoy; se conservan los precios ya publicados en vez de vaciar la Calculadora",
                 file=sys.stderr,
             )
+            try:
+                _precios_diagnosticar_catalogo_vacio()
+            except Exception as e:
+                # El diagnóstico es solo para dejar pistas en el log; si él
+                # mismo falla, no debe impedir que la corrida conserve los
+                # precios publicados y siga su curso normal.
+                print(f"  aviso: el diagnóstico de catálogo vacío también falló ({e})", file=sys.stderr)
             publicados = leer_precios_publicados()
             precios_data = sorted(publicados.values(), key=lambda c: c["titulo"]) if publicados else []
         else:
