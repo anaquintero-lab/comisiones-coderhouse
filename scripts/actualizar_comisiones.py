@@ -817,11 +817,36 @@ def main():
     try:
         catalogo_precios = scrape_catalogo_precios()
         precios_data = construir_precios_data(rows, catalogo_precios)
-        # Mergea país por país con lo que ya está publicado: evita que un
-        # hueco puntual del scrape de hoy (una sola página de un solo país
-        # que falló) borre un precio ya conocido para ese país en vez de
-        # mostrarlo (ver fusionar_con_precios_publicados).
-        precios_data = fusionar_con_precios_publicados(precios_data)
+        if not precios_data:
+            # CORREGIDO (dic/2026, a pedido explícito): el except de más
+            # abajo solo protegía el caso en que scrape_catalogo_precios()
+            # o construir_precios_data() tiraban una excepción (sitio
+            # caído, cambio de HTML que rompe el parseo, etc.). Pero el
+            # 21/12/2026 pasó algo distinto: ninguna de las dos funciones
+            # explotó, simplemente construir_precios_data() devolvió una
+            # lista vacía (0 cursos matcheados ese día). Como no hubo
+            # excepción, el rescate de fusionar_con_precios_publicados()
+            # nunca entraba en juego de verdad: esa función, al recibir una
+            # lista YA vacía, no tiene nada que fusionar y devuelve []
+            # igual (su "for curso in precios_data" simplemente no itera).
+            # Esa lista vacía terminaba guardándose en index.html tal cual,
+            # borrando toda la Calculadora de un día para el otro. Este
+            # chequeo cubre exactamente ese caso: si el scrape+matching de
+            # hoy no encontró NINGÚN curso, se trata igual que un fallo y
+            # se conservan los precios ya publicados en vez de vaciarlos.
+            print(
+                "  aviso: el scraping no tiró ningún error pero no matcheó NINGÚN curso con precio "
+                "público hoy; se conservan los precios ya publicados en vez de vaciar la Calculadora",
+                file=sys.stderr,
+            )
+            publicados = leer_precios_publicados()
+            precios_data = sorted(publicados.values(), key=lambda c: c["titulo"]) if publicados else []
+        else:
+            # Mergea país por país con lo que ya está publicado: evita que un
+            # hueco puntual del scrape de hoy (una sola página de un solo país
+            # que falló) borre un precio ya conocido para ese país en vez de
+            # mostrarlo (ver fusionar_con_precios_publicados).
+            precios_data = fusionar_con_precios_publicados(precios_data)
         print(f"  {len(precios_data)} cursos con precio público matcheado", file=sys.stderr)
     except Exception as e:
         # La calculadora de precios es una funcionalidad adicional: si el
