@@ -471,6 +471,16 @@ PRECIOS_AMOUNT_RE = __import__("re").compile(
     r'[\$€]\s*([\d.,]+)\s*([A-Z]{3})|S/\.\s*([\d.,]+)\s*([A-Z]{3})'
 )
 
+# CORREGIDO (dic/2026, a pedido explícito): usado por _precios_extraer_final
+# para ubicar el precio final dentro del HTML real y no dentro de los datos
+# de hidratación de React (ver el docstring de esa función para el detalle
+# completo de por qué el patrón exige el monto pegado, sin coma/comillas de
+# JSON de por medio).
+PRECIOS_FINAL_RE = __import__("re").compile(
+    r'Precio final:\s*(?:<!--\s*-->)?\s*'
+    r'(?P<monto>[\$€]\s*[\d.,]+\s*[A-Z]{3}|S/\.\s*[\d.,]+\s*[A-Z]{3})'
+)
+
 # Nombres de curso del Back Office que son B2B/demo/internos y nunca van a
 # tener una página pública de precios en coderhouse.com.
 PRECIOS_PALABRAS_NO_PUBLICAS = (
@@ -516,13 +526,11 @@ def _precios_descubrir_urls_catalogo():
     return sorted(set(paths))
 
 
-def _precios_extraer_par(html, label):
-    import re
-    m = re.search(rf'data-framer-name="{label}[^"]*"', html)
-    if not m:
-        return None
-    seg = html[m.end():m.end() + 400]
-    am = PRECIOS_AMOUNT_RE.search(seg)
+def _precios_parsear_monto(texto):
+    """Busca un monto con moneda (ej. '$222.200 ARS', 'S/. 1.210 PEN') en
+    un fragmento de texto y lo devuelve como (entero_sin_separadores,
+    código_de_moneda)."""
+    am = PRECIOS_AMOUNT_RE.search(texto)
     if not am:
         return None
     if am.group(1):
@@ -533,6 +541,48 @@ def _precios_extraer_par(html, label):
         return int(monto_str.replace(".", "").replace(",", "")), moneda
     except ValueError:
         return None
+
+
+def _precios_extraer_final(html):
+    """Extrae el precio FINAL (con el descuento vigente ya aplicado, o el
+    único precio si no hay descuento) buscando el texto literal 'Precio
+    final:' seguido del monto.
+
+    CORREGIDO (dic/2026, a pedido explícito): coderhouse.com cambió de
+    diseño/framework y ya no marca el precio con
+    data-framer-name="Tachado"/"Total" (eso es lo que dejó el scrape en 0
+    cursos el 21/12/2026 — ver _precios_diagnosticar_catalogo_vacio). En
+    el HTML actual, el precio final viene así:
+        <span>Precio final: <!-- -->$155.540 ARS</span>
+    Ese comentario HTML "<!-- -->" es algo que Next.js intercala entre
+    nodos de texto adyacentes al renderizar en el servidor, y es
+    justamente lo que permite distinguir esta ocurrencia REAL de otras 2 o
+    3 que aparecen en el mismo HTML como texto plano dentro de los datos
+    de hidratación de React (los <script>self.__next_f.push(...)</script>
+    que arma Next.js para hidratar la página en el navegador): ahí el
+    mismo texto "Precio final: " también aparece, pero seguido de una
+    coma y comillas de JSON en vez de pegado al monto, así que el regex
+    de abajo (que exige el monto inmediatamente después, con a lo sumo ese
+    comentario HTML de por medio) no matchea esas otras ocurrencias."""
+    m = PRECIOS_FINAL_RE.search(html)
+    if not m:
+        return None
+    return _precios_parsear_monto(m.group("monto"))
+
+
+def _precios_extraer_tachado(html):
+    """Extrae el precio DE LISTA (tachado, antes del descuento) desde la
+    etiqueta semántica <del>...</del>, que es como coderhouse.com marca
+    hoy un precio tachado (reemplaza al viejo
+    data-framer-name="Tachado"). Si la página no tiene ningún <del>, es
+    porque no hay descuento vigente para ese curso/país en este momento;
+    _precios_scrapear_curso usa el precio final también como precio de
+    lista en ese caso, en vez de descartar el país entero."""
+    import re
+    m = re.search(r"<del>(.*?)</del>", html, re.DOTALL)
+    if not m:
+        return None
+    return _precios_parsear_monto(m.group(1))
 
 
 def _precios_extraer_titulo(html):
@@ -580,12 +630,18 @@ def _precios_scrapear_curso(path):
             continue
         if titulo is None:
             titulo = _precios_extraer_titulo(html)
-        tachado = _precios_extraer_par(html, "Tachado")
-        total = _precios_extraer_par(html, "Total")
-        if not tachado or not total:
+        final_par = _precios_extraer_final(html)
+        if not final_par:
             continue
-        lista, moneda1 = tachado
-        final, moneda2 = total
+        tachado_par = _precios_extraer_tachado(html)
+        # CORREGIDO (dic/2026, a pedido explícito — nueva estructura de
+        # coderhouse.com): si no hay <del> (precio tachado), es porque no
+        # hay descuento vigente para este curso/país en este momento; en
+        # vez de descartar el país entero (como pasaba antes, cuando
+        # faltaba cualquiera de los dos precios), se usa el precio final
+        # también como precio de lista, con 0% de descuento.
+        lista, moneda1 = tachado_par if tachado_par else final_par
+        final, moneda2 = final_par
         moneda = moneda1 or moneda2
         if lista <= 0:
             continue
