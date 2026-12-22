@@ -753,15 +753,20 @@ def _precios_diagnosticar_catalogo_vacio():
         print(f"    sitemap: no se pudo traer/parsear ({e})", file=sys.stderr)
 
     try:
-        html = _precios_fetch_pagina("cursos/python", "ar", intentos=1)
+        # "ai-automation-avanzado" en vez de "python": a pedido explícito,
+        # porque esta página mostraba a la fecha del diagnóstico un
+        # descuento vigente ("30% OFF" + "Precio final: ..."), así que es
+        # mejor candidata que "python" (sin garantía de tener descuento
+        # ahora) para efectivamente encontrar y volcar el markup nuevo.
+        html = _precios_fetch_pagina("cursos/ai-automation-avanzado", "ar", intentos=1)
         if not html:
             print(
-                "    página de prueba (ar/cursos/python): no se pudo traer "
+                "    página de prueba (ar/cursos/ai-automation-avanzado): no se pudo traer "
                 "(ver el aviso de arriba de _precios_fetch_pagina)",
                 file=sys.stderr,
             )
         else:
-            print(f"    página de prueba (ar/cursos/python): {len(html)} caracteres traídos", file=sys.stderr)
+            print(f"    página de prueba (ar/cursos/ai-automation-avanzado): {len(html)} caracteres traídos", file=sys.stderr)
             titulo = _precios_extraer_titulo(html)
             print(f"    <title> extraído: {titulo!r}", file=sys.stderr)
             print(f"    contiene la cadena 'data-framer-name': {'data-framer-name' in html}", file=sys.stderr)
@@ -781,6 +786,36 @@ def _precios_diagnosticar_catalogo_vacio():
                     "_precios_extraer_par()",
                     file=sys.stderr,
                 )
+
+            # CORREGIDO (dic/2026, a pedido explícito): además de detectar
+            # QUE cambió el markup, volcar el markup CRUDO de verdad al log
+            # (en vez de conjeturar desde texto ya renderizado/copiado a
+            # mano), para poder escribir el regex nuevo con el HTML real en
+            # la mano y no a ciegas.
+            def _volcar_contexto(etiqueta, pattern, max_ocurrencias=3, radio=250):
+                ocurrencias = list(re.finditer(pattern, html))
+                print(f"    '{etiqueta}': {len(ocurrencias)} ocurrencia(s) en el HTML", file=sys.stderr)
+                for i, m in enumerate(ocurrencias[:max_ocurrencias]):
+                    ini, fin = max(0, m.start() - radio), min(len(html), m.end() + radio)
+                    fragmento = html[ini:fin].replace("\n", "\\n")
+                    print(f"      [{etiqueta} #{i+1}] ...{fragmento}...", file=sys.stderr)
+
+            _volcar_contexto("Precio final", r"Precio final")
+            _volcar_contexto("OFF (descuento)", r"\d+%\s*OFF")
+            _volcar_contexto("monto con $ (ej. $222.200)", r"\$\s?[\d.,]+")
+
+            for marcador in ("__NEXT_DATA__", "__NUXT__", "application/json", "application/ld+json"):
+                if marcador in html:
+                    idx = html.find(marcador)
+                    ini, fin = max(0, idx - 100), min(len(html), idx + 1500)
+                    print(
+                        f"    encontrado posible JSON embebido con marcador '{marcador}' en la "
+                        f"posición {idx}; primeros ~1500 caracteres desde ahí:",
+                        file=sys.stderr,
+                    )
+                    print(f"      {html[ini:fin]}", file=sys.stderr)
+                else:
+                    print(f"    marcador '{marcador}': no encontrado", file=sys.stderr)
     except Exception as e:
         print(f"    página de prueba: error inesperado ({e})", file=sys.stderr)
 
