@@ -84,7 +84,14 @@
       </div>
       <select class="filter-input f-curso" aria-label="Curso"></select>
       <select class="filter-input f-mes" aria-label="Mes"></select>
-      <select class="filter-input f-dia" aria-label="Día"></select>
+      <!-- NUEVO (dic/2026, a pedido explícito): el filtro de Día pasó de
+           un select de una sola opción a un desplegable con checkboxes
+           (multi-select, lógica OR) — ver poblado/listeners en el bloque de
+           JS de más abajo (diaSeleccionados, renderDiaPanel, actualizarBotonDia). -->
+      <div class="dia-ms" id="dia-ms">
+        <button type="button" class="filter-input dia-ms-btn" id="f-dia-btn" aria-haspopup="true" aria-expanded="false" aria-label="Día">Todos los días</button>
+        <div class="dia-ms-panel" id="dia-ms-panel" role="group" aria-label="Días" hidden></div>
+      </div>
       <div class="field-icon-wrap field-icon-right">
       <select class="filter-input f-pais" aria-label="País / Zona horaria">
         <option value="AR" selected>🇦🇷 Argentina (UTC-3)</option>
@@ -1036,6 +1043,58 @@
   }
   #dash-root .filter-input:focus { outline: 2px solid var(--ch-accent); outline-offset: 1px; }
 
+  /* NUEVO (dic/2026, a pedido explícito): desplegable de Día con checkboxes
+     (multi-select). El botón reusa .filter-input para mantener el mismo
+     estilo visual (bordes redondeados, beige/naranja) que el resto de los
+     filtros; el panel flota debajo con el mismo borde/fondo que el resto
+     de la UI (ver .saldo-cursos-list, mismo lenguaje visual). */
+  #dash-root .dia-ms { position: relative; }
+  #dash-root .dia-ms-btn {
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  #dash-root .dia-ms-btn::after {
+    content: '▾';
+    font-size: .7rem;
+    color: var(--ch-ink-muted);
+  }
+  #dash-root .dia-ms-btn[aria-expanded="true"] { outline: 2px solid var(--ch-accent); outline-offset: 1px; }
+  #dash-root .dia-ms-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    min-width: 180px;
+    background: var(--ch-bg);
+    border: 1px solid var(--ch-border);
+    border-radius: 14px;
+    padding: .4rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  }
+  #dash-root .dia-ms-option {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .4rem .5rem;
+    border-radius: 8px;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+  #dash-root .dia-ms-option:hover { background: var(--ch-hover); }
+  #dash-root .dia-ms-option input[type="checkbox"] {
+    width: 16px; height: 16px; accent-color: var(--ch-accent); flex: none; cursor: pointer;
+  }
+  #dash-root .dia-ms-option-todos {
+    font-weight: 700;
+    border-bottom: 1px solid var(--ch-border);
+    border-radius: 8px 8px 0 0;
+    margin-bottom: .2rem;
+    padding-bottom: .5rem;
+  }
+
   #dash-root .f-copy-consecutive {
     cursor: pointer;
     font-weight: 600;
@@ -1449,7 +1508,14 @@
   const searchEl = document.querySelector('.f-search');
   const cursoEl = document.querySelector('.f-curso');
   const mesEl = document.querySelector('.f-mes');
-  const diaEl = document.querySelector('.f-dia');
+  // NUEVO (dic/2026, a pedido explícito): el filtro de Día pasó de <select>
+  // a un desplegable con checkboxes (multi-select, lógica OR). diaMsEl/
+  // diaBtnEl/diaPanelEl son el contenedor/botón/panel del HTML de arriba;
+  // diaSeleccionados es el Set de días tildados (vacío = "Todos los días").
+  const diaMsEl = document.getElementById('dia-ms');
+  const diaBtnEl = document.getElementById('f-dia-btn');
+  const diaPanelEl = document.getElementById('dia-ms-panel');
+  const diaSeleccionados = new Set();
   const paisEl = document.querySelector('.f-pais');
   const horaEl = document.querySelector('.f-hora');
   const thHorario = document.getElementById('th-horario');
@@ -1759,6 +1825,78 @@
 
   let ordenDesdeHoyActivo = true;
 
+  // NUEVO (dic/2026, a pedido explícito): arma el panel de checkboxes de
+  // Día una sola vez (se llama desde populateFilters, que a su vez corre
+  // una sola vez al cargar la página — el dataset es estático). Cada
+  // checkbox actualiza diaSeleccionados y dispara applyFiltersAndRender;
+  // no se reconstruye el DOM del panel en cada click (evita perder foco),
+  // solo se sincronizan los .checked de los inputs ya creados.
+  function renderDiaPanel(dias) {
+    diaPanelEl.replaceChildren();
+
+    const todosRow = document.createElement('label');
+    todosRow.className = 'dia-ms-option dia-ms-option-todos';
+    const todosCb = document.createElement('input');
+    todosCb.type = 'checkbox';
+    todosCb.checked = diaSeleccionados.size === 0;
+    todosCb.addEventListener('change', () => {
+      diaSeleccionados.clear();
+      sincronizarCheckboxesDia();
+      actualizarBotonDia();
+      applyFiltersAndRender();
+    });
+    todosRow.append(todosCb, document.createTextNode('Todos los días'));
+    diaPanelEl.appendChild(todosRow);
+
+    dias.forEach((d) => {
+      const row = document.createElement('label');
+      row.className = 'dia-ms-option';
+      row.dataset.dia = d;
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = diaSeleccionados.has(d);
+      cb.addEventListener('change', () => {
+        if (cb.checked) diaSeleccionados.add(d); else diaSeleccionados.delete(d);
+        sincronizarCheckboxesDia();
+        actualizarBotonDia();
+        applyFiltersAndRender();
+      });
+      row.append(cb, document.createTextNode(d));
+      diaPanelEl.appendChild(row);
+    });
+  }
+
+  // Sincroniza los checkboxes ya creados con diaSeleccionados, sin volver a
+  // crear el DOM (se usa después de tildar/destildar uno, incluido "Todos
+  // los días", para que los demás reflejen el estado actual).
+  function sincronizarCheckboxesDia() {
+    const todosCb = diaPanelEl.querySelector('.dia-ms-option-todos input');
+    if (todosCb) todosCb.checked = diaSeleccionados.size === 0;
+    diaPanelEl.querySelectorAll('.dia-ms-option[data-dia]').forEach((row) => {
+      const cb = row.querySelector('input');
+      cb.checked = diaSeleccionados.has(row.dataset.dia);
+    });
+  }
+
+  // Texto del botón: "Todos los días" sin filtro, el nombre del día si hay
+  // uno solo, o una versión compacta si hay varios (lista corta truncada
+  // con 2 días, "N días" con 3 o más).
+  function actualizarBotonDia() {
+    const sel = DIA_ORDER.filter((d) => diaSeleccionados.has(d));
+    let texto;
+    if (!sel.length) {
+      texto = 'Todos los días';
+    } else if (sel.length === 1) {
+      texto = sel[0];
+    } else if (sel.length === 2) {
+      const joined = sel.join(', ');
+      texto = joined.length > 16 ? `${joined.slice(0, 13).trimEnd()}...` : joined;
+    } else {
+      texto = `${sel.length} días`;
+    }
+    diaBtnEl.textContent = texto;
+  }
+
   function populateFilters(rows) {
     const cursos2 = [...new Set(rows.map((r) => r.curso).filter(Boolean))]
       .filter((c) => !esCursoB2B(c))
@@ -1772,7 +1910,11 @@
     const diasSet = new Set();
     rows.forEach((r) => (r.dia || '').split(',').map((s) => s.trim()).filter(Boolean).forEach((d) => diasSet.add(d)));
     const dias = DIA_ORDER.filter((d) => diasSet.has(d));
-    diaEl.replaceChildren(new Option('Todos los días', ''), ...dias.map((d) => new Option(d, d)));
+    // Se preservan solo los días ya tildados que siguen existiendo en el
+    // dataset actual (por si el conjunto de días disponibles cambiara).
+    [...diaSeleccionados].forEach((d) => { if (!diasSet.has(d)) diaSeleccionados.delete(d); });
+    renderDiaPanel(dias);
+    actualizarBotonDia();
 
     poblarHoras(rows);
 
@@ -1808,7 +1950,6 @@
     const q = searchEl.value.trim().toLowerCase();
     const curso2 = cursoEl.value;
     const mes = mesEl.value;
-    const dia = diaEl.value;
     const hora = horaEl.value;
     const estado = estadoEl.value;
     const cupo = cupoEl.value;
@@ -1834,7 +1975,12 @@
         (!q || curso.includes(q) || comisionStr.includes(q)) &&
         (!curso2 || r.curso === curso2) &&
         (!mes || r.mes === mes) &&
-        (!dia || diasRow.includes(dia)) &&
+        // CORREGIDO (dic/2026, a pedido explícito): lógica OR multi-día —
+        // sin días tildados (diaSeleccionados vacío) se muestran todas las
+        // comisiones; con uno o más tildados, alcanza con que la comisión
+        // se dicte CUALQUIERA de esos días (cada comisión se dicta una
+        // sola vez por semana, así que no hace falta combinarlos con AND).
+        (!diaSeleccionados.size || diasRow.some((d) => diaSeleccionados.has(d))) &&
         (!hora || getHorarioEnZona(r, paisCod).inicio === hora) &&
         // CORREGIDO (dic/2026, a pedido explícito): Estado vuelve a comparar
         // únicamente contra el status real (NOT_STARTED/IN_PROGRESS/
@@ -1922,9 +2068,32 @@
 
   copyConsecutiveBtn.addEventListener('click', copyConsecutive);
 
-  [searchEl, cursoEl, mesEl, diaEl, horaEl, estadoEl, cupoEl].forEach((el) => {
+  [searchEl, cursoEl, mesEl, horaEl, estadoEl, cupoEl].forEach((el) => {
     el.addEventListener('input', applyFiltersAndRender);
     el.addEventListener('change', applyFiltersAndRender);
+  });
+
+  // NUEVO (dic/2026, a pedido explícito): abrir/cerrar el panel de
+  // checkboxes de Día. Un solo listener en document cierra el panel al
+  // clickear afuera (y con Escape), sin interferir con el resto de los
+  // filtros.
+  function abrirPanelDia() {
+    diaPanelEl.hidden = false;
+    diaBtnEl.setAttribute('aria-expanded', 'true');
+  }
+  function cerrarPanelDia() {
+    diaPanelEl.hidden = true;
+    diaBtnEl.setAttribute('aria-expanded', 'false');
+  }
+  diaBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (diaPanelEl.hidden) abrirPanelDia(); else cerrarPanelDia();
+  });
+  document.addEventListener('click', (e) => {
+    if (!diaPanelEl.hidden && !diaMsEl.contains(e.target)) cerrarPanelDia();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !diaPanelEl.hidden) cerrarPanelDia();
   });
   // Elegir a propósito un "Ordenar por"/dirección distinto apaga el orden
   // especial "desde hoy" de la vista inicial (ver ordenDesdeHoyActivo más
@@ -1975,7 +2144,9 @@
     searchEl.value = '';
     cursoEl.value = '';
     mesEl.value = '';
-    diaEl.value = '';
+    diaSeleccionados.clear();
+    sincronizarCheckboxesDia();
+    actualizarBotonDia();
     estadoEl.value = '';
     cupoEl.value = '';
     sortFieldEl.value = 'fecha_inicio';
